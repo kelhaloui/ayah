@@ -1,4 +1,4 @@
-const version='little-ayah-tv-c911f003112ed76b';
+const version='little-ayah-tv-3c54092d4de06ec2';
 const base = self.registration.scope;
 const start = new URL('./',base).href;
 const exact = ['./', 'manifest.webmanifest', 'icon-192.png','icon-512.png'].map(p=>new URL(p,base).href);
