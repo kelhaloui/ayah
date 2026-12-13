@@ -1,0 +1,27 @@
+const version='little-ayah-tv-c911f003112ed76b';
+const base = self.registration.scope;
+const start = new URL('./',base).href;
+const exact = ['./', 'manifest.webmanifest', 'icon-192.png','icon-512.png'].map(p=>new URL(p,base).href);
+self.addEventListener('install', e => e.waitUntil((async()=>{
+  const cache = await caches.open(version);
+  await cache.addAll(exact.map(url=>new Request(url,{cache:'reload'})));
+  await self.skipWaiting();
+})()));
+self.addEventListener('activate', e => e.waitUntil((async()=>{
+  for (const key of await caches.keys()) {
+    if (key.startsWith('little-ayah-tv-') && key !== version) await caches.delete(key);
+  }
+  await self.clients.claim();
+})()));
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  const link = new URL(e.request.url);
+  link.search = '';
+  const target = link.href === new URL('index.html',base).href ? start : link.href;
+  if (!exact.includes(target)) return;
+  e.respondWith((async()=>{
+    const cache=await caches.open(version);
+    const saved=await cache.match(target);
+    return saved || fetch(e.request);
+  })());
+});
