@@ -6,13 +6,36 @@
 }(typeof window !== 'undefined' ? window : this, function () {
   'use strict';
 
+  /* Same colour order and shortcuts as My apps. No external script is
+   * required by the single-file TV edition. */
+  var colours = ['red', 'green', 'yellow', 'blue'];
+  function colourForEvent(event) {
+    var code = event.keyCode || event.which || 0;
+    var names = [event.key || '', event.code || ''];
+    var i, j, key, name;
+    if (code >= 403 && code <= 406) return colours[code - 403];
+    if (code >= 49 && code <= 52) return colours[code - 49];
+    if (code >= 97 && code <= 100) return colours[code - 97];
+    for (j = 0; j < names.length; j += 1) {
+      key = String(names[j]).toLowerCase().replace(/[ _-]/g, '');
+      for (i = 0; i < colours.length; i += 1) {
+        name = colours[i];
+        if (key === name || key === 'colorf' + i + name || key === 'color' + name ||
+            key === 'colour' + name || key === 'key' + name || key === 'vk' + name ||
+            key === name + 'button' || key === 'digit' + (i + 1) ||
+            key === 'numpad' + (i + 1) || key === String(i + 1)) return name;
+      }
+    }
+    return '';
+  }
+
   function keyForEvent(event) {
     var key = event.key;
     if (key === 'ArrowLeft' || key === 'Left') return 'left';
     if (key === 'ArrowRight' || key === 'Right') return 'right';
     if (key === 'ArrowUp' || key === 'Up') return 'up';
     if (key === 'ArrowDown' || key === 'Down') return 'down';
-    if (key === 'Enter' || key === 'Return') return 'select';
+    if (key === 'Enter' || key === 'Return' || key === 'OK' || key === 'Select') return 'select';
     if (key === 'Backspace' || key === 'Escape' || key === 'Esc' ||
         key === 'BrowserBack' || key === 'GoBack' || key === 'Back') return 'back';
     switch (event.which || event.keyCode) {
@@ -22,8 +45,10 @@
     case 40: return 'down';
     case 13: return 'select';
     case 8:
-    case 27: return 'back';
-    default: return '';
+    case 27:
+    case 461:
+    case 10009: return 'back';
+    default: return colourForEvent(event);
     }
   }
 
@@ -79,6 +104,7 @@
     var focused = null;
     var focusKey = '';
     var selectDown = false;
+    var colourDown = [];
     var backDown = false;
     var backHandled = false;
     var destroyed = false;
@@ -166,10 +192,20 @@
       if (event.stopPropagation) event.stopPropagation();
     }
     function keydown(event) {
-      var key, list, rectangles, current, next, i;
-      if (destroyed || event.altKey || event.ctrlKey || event.metaKey) return;
+      var key, colour, list, rectangles, current, next, i;
+      if (destroyed || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
       key = keyForEvent(event);
       if (!key) return;
+      colour = colours.indexOf(key);
+      if (colour >= 0) {
+        if (typeof options.onColour !== 'function') return;
+        cancel(event);
+        if (colourDown[colour] || event.repeat) return;
+        colourDown[colour] = true;
+        options.onColour(colour);
+        refresh();
+        return;
+      }
       if (key === 'back') {
         if (!backDown) {
           backDown = true;
@@ -196,6 +232,11 @@
     }
     function keyup(event) {
       var key = keyForEvent(event);
+      var colour = colours.indexOf(key);
+      if (colour >= 0 && colourDown[colour]) {
+        colourDown[colour] = false;
+        cancel(event);
+      }
       if (key === 'select') { selectDown = false; cancel(event); }
       if (key === 'back') {
         if (backHandled) cancel(event);
@@ -203,7 +244,7 @@
         backHandled = false;
       }
     }
-    function resetKeys() { selectDown = false; backDown = false; backHandled = false; }
+    function resetKeys() { selectDown = false; colourDown = []; backDown = false; backHandled = false; }
     function focusChanged(event) {
       if (!destroyed && contains(candidates(), event.target)) mark(event.target);
     }

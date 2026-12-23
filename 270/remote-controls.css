@@ -1,0 +1,45 @@
+/* Match the physical remote: red / green / yellow / blue, or keys 1–4. */
+[data-remote]::before {
+  content: attr(data-remote); display: inline-block; flex: none;
+  box-sizing: content-box; width: 1.55em; height: 1.55em; line-height: 1.55em;
+  margin-right: .5em; border-radius: 50%; text-align: center;
+  font-size: .92em; font-weight: 700; letter-spacing: 0;
+  box-shadow: inset 0 0 0 1px #0002;
+}
+[data-remote="1"]::before { background: #d52c3b; color: white; }
+[data-remote="2"]::before { background: #16bd69; color: #062e1b; }
+[data-remote="3"]::before { background: #ffda3b; color: #422e02; }
+[data-remote="4"]::before { background: #256ae0; color: white; }
+.card-controls > .button { padding: .65rem .5rem; }
+.select-hint { display: inline-block; font-weight: 700; font-size: .76rem; color: #385947; white-space: nowrap; }
+.setting-button span { flex: 1; }
+.collection-controls { gap: .6rem; }
+.collection-controls > .button { padding: .6rem .75rem; }
+.guide-shell .guide-top { z-index: 5; border-bottom: 1px solid #d5e1d5; }
+.guide-top nav { display: flex; align-items: center; gap: 1rem; }
+.guide-top .button { font-size: .8rem; min-height: 2.5rem; padding: .6rem .7rem; }
+.guide-section, .guide-section a { scroll-margin-top: 7rem; }
+@media (min-width: 850px) {
+  .tv-shell { padding-top: 3.8vh; padding-bottom: 3.8vh; }
+  .settings-panel .small-note { margin: .6rem 0; }
+  .settings-panel > p, .remote-instructions { font-size: .8rem; }
+  .settings-panel > .button { min-height: 2.4rem; padding: .55rem .7rem; }
+  .remote-instructions { margin-bottom: .8rem; }
+  .guide-top h1 { font-size: 1.2rem; }
+}
+@media (min-width: 850px) and (max-width: 1150px) {
+  .collection-controls > .button, .build-controls > .button { font-size: .72rem; padding: .55rem .45rem; }
+  .collection-controls > p, .select-hint { font-size: .7rem; }
+  .guide-top nav { gap: .6rem; }
+}
+@media (max-width: 849px) {
+  .card-controls > .button { font-size: .8rem; padding: .6rem .35rem; }
+  .build-controls { flex-wrap: wrap; gap: .6rem; }
+  .build-controls .button { margin: 0; }
+  .guide-shell .guide-top { display: block; }
+  .guide-top h1 { display: none; }
+  .guide-top nav { flex-wrap: wrap; justify-content: center; gap: .6rem; }
+  .guide-top nav > * { flex: 1 0 40%; text-align: center; }
+  .guide-top .button, .guide-top .select-hint { font-size: .74rem; }
+  .guide-section, .guide-section a { scroll-margin-top: 9rem; }
+}

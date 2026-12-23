@@ -17,6 +17,7 @@
   var practiceOnly = false;
   var page = 0;
   var pageSize = 8;
+  var pages = 1;
   var selectedLetter = 0;
   var builtCount = 0;
   var buildTimer = null;
@@ -135,7 +136,7 @@ function categoriesForWords(items, configured) {
     show('tv-hide-word', wordVisible); show('tv-builder-open', wordVisible); show('tv-mastery', wordVisible);
     byId('tv-mastery').setAttribute('aria-pressed', String(isKnown(word.id)));
     text('tv-mastery', isKnown(word.id) ? 'Reading star earned!' : 'I can read this word!');
-    byId('tv-previous').disabled = state.index === 0;
+    byId('tv-previous').disabled = words.length < 2;
     text('tv-next', state.index === words.length - 1 ? 'Start again' : 'Next word');
     text('tv-progress', state.known.length + ' / ' + words.length + ' reading stars');
     text('tv-announcement', 'Card ' + (state.index + 1) + ' of ' + words.length + '. ' + (wordVisible ? word.arabic : 'Choose Show word when you are ready.'));
@@ -180,7 +181,7 @@ function categoriesForWords(items, configured) {
   function renderCollection() {
     var filtered = [];
     for (var i = 0; i < words.length; i++) if ((category === 'all' || words[i].category === category) && (!practiceOnly || !isKnown(words[i].id))) filtered.push(i);
-    var pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+    pages = Math.max(1, Math.ceil(filtered.length / pageSize));
     page = Math.min(page, pages - 1);
     var html = '';
     for (var j = page * pageSize; j < Math.min((page + 1) * pageSize, filtered.length); j++) {
@@ -190,8 +191,8 @@ function categoriesForWords(items, configured) {
     renderCategories(); byId('tv-grid').innerHTML = html;
     show('tv-empty', !filtered.length);
     text('tv-page-count', filtered.length ? 'Page ' + (page + 1) + ' of ' + pages + ' · ' + filtered.length + ' cards' : '0 cards');
-    byId('tv-page-previous').disabled = page === 0;
-    byId('tv-page-next').disabled = page === pages - 1;
+    byId('tv-page-previous').disabled = pages < 2;
+    byId('tv-page-next').disabled = pages < 2;
     byId('tv-practice').setAttribute('aria-pressed', String(practiceOnly));
     text('tv-practice', practiceOnly ? 'Show all cards' : 'Still practising');
   }
@@ -266,6 +267,31 @@ function categoriesForWords(items, configured) {
     speechTimer = setTimeout(stopSpeech, 20000);
   }
   function click(id, fn) { byId(id).addEventListener('click', fn, false); }
+  /* One mapping drives both the on-screen badges and colour/number keys. */
+  var shortcuts = {
+    learn: ['tv-previous', 'tv-next', 'tv-picture-toggle', 'tv-builder-open'],
+    builder: ['tv-builder-back', 'tv-add', 'tv-watch', 'tv-restart'],
+    collection: ['tv-collection-back', 'tv-choose-hint', 'tv-page-previous', 'tv-page-next'],
+    settings: ['tv-settings-back', 'tv-colors', 'tv-hints', 'tv-guide-open']
+  };
+  function markShortcuts() {
+    var names = ['Red', 'Green', 'Yellow', 'Blue'];
+    var screen, i, button;
+    for (screen in shortcuts) {
+      if (!Object.prototype.hasOwnProperty.call(shortcuts, screen)) continue;
+      for (i = 0; i < 4; i++) {
+        button = byId(shortcuts[screen][i]);
+        button.setAttribute('data-remote', String(i + 1));
+        button.setAttribute('title', names[i] + ' button or ' + (i + 1));
+        button.setAttribute('aria-keyshortcuts', 'ColorF' + i + names[i] + ' ' + (i + 1));
+      }
+    }
+  }
+  function useShortcut(index) {
+    var id = shortcuts[view][index];
+    var button = id === 'tv-choose-hint' ? remote.refresh() : byId(id);
+    if (button && !button.disabled && !button.hidden && button.click) button.click();
+  }
   function delegatedButton(event, attribute, root) {
     var target = event.target;
     while (target && target !== root) {
@@ -276,7 +302,7 @@ function categoriesForWords(items, configured) {
   }
   click('tv-picture-toggle', function () { if (!wordVisible) wordVisible = true; else pictureVisible = !pictureVisible; renderCard(); refresh(byId('tv-picture-toggle')); });
   click('tv-hide-word', function () { stopSpeech(); wordVisible = false; pictureVisible = true; renderCard(); refresh(byId('tv-picture-toggle')); });
-  click('tv-previous', function () { goTo(state.index - 1, state.index === 1 ? byId('tv-next') : byId('tv-previous')); });
+  click('tv-previous', function () { goTo((state.index + words.length - 1) % words.length, byId('tv-previous')); });
   click('tv-next', function () { goTo((state.index + 1) % words.length, byId('tv-next')); });
   click('tv-builder-open', openBuilder);
   click('tv-mastery', function () {
@@ -289,8 +315,8 @@ function categoriesForWords(items, configured) {
   click('tv-settings-open', function () { settingsReturnView = view; setView('settings'); });
   click('tv-settings-back', function () { if (settingsReturnView === 'collection') setView('collection'); else if (settingsReturnView === 'builder') { renderBuilder(); setView('builder'); } else returnToCard(); });
   click('tv-collection-back', returnToCard); click('tv-builder-back', returnToCard);
-  click('tv-page-previous', function () { page--; renderCollection(); refresh(byId('tv-grid').querySelector('button')); });
-  click('tv-page-next', function () { page++; renderCollection(); refresh(byId('tv-grid').querySelector('button')); });
+  click('tv-page-previous', function () { page = (page + pages - 1) % pages; renderCollection(); refresh(byId('tv-grid').querySelector('button')); });
+  click('tv-page-next', function () { page = (page + 1) % pages; renderCollection(); refresh(byId('tv-grid').querySelector('button')); });
   click('tv-practice', function () { practiceOnly = !practiceOnly; page = 0; renderCollection(); refresh(byId('tv-practice')); });
   byId('tv-categories').addEventListener('click', function (event) {
     var button = delegatedButton(event, 'data-category', byId('tv-categories'));
@@ -315,10 +341,12 @@ function categoriesForWords(items, configured) {
   window.addEventListener('pagehide', function () { stopBuild(); stopSpeech(); }, false);
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { if (view === 'settings') renderSettings(); });
   byId('tv-loading').hidden = true;
+  markShortcuts();
   renderCard(); show('tv-learn', true);
   remote = window.LittleAyahRemote.create({
     getRoot: function () { return byId('little-ayah-tv'); },
     getDefault: defaultFocus,
+    onColour: useShortcut,
     onBack: function () {
       if (view === 'settings') { byId('tv-settings-back').click(); return true; }
       if (view !== 'learn') { returnToCard(); return true; }

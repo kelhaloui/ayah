@@ -1,6 +1,6 @@
 # Little Ayah TV — standalone web app
 
-Version 1.5.0; export revision 1df5c6c1c9a3083a.
+Version 1.6.0; export revision 8d3ea0eb13adafc6.
 
 ## What this package is
 
@@ -12,12 +12,28 @@ It is a **web-app distribution**, not an Android APK or a VIDAA native/USB insta
 
 1. Extract all the files together. Serve the contents of this folder from an ordinary static HTTPS web host that permits the intended TV to access it without sign-in, or from a computer/web server on your home network. Hosting access is a separate choice from the app code. A home server must stay running while the TV loads the app.
 2. On your Hisense 55U6KQTUK, open Home → More Apps → Browser (or Browser in the main app row). Visit the address where these files are being served.
-3. Use the remote arrows to move the gold highlight and OK to select. Back returns from a learning screen.
+3. Use the coloured remote buttons or number keys 1–4 as shown on screen. Arrows move the gold highlight, OK selects, and Back returns from a learning screen.
 4. Save the address to Bookmarks. If your firmware offers it, choose the browser option to add the website to Shortcuts on the Home screen.
 
 VIDAA's older developer guide documents a developer installation form at hisense://debug. This is a model- and firmware-dependent testing method; if that form exists on your TV, it asks for the served app URL. It still needs the web app's hosting address. Current VIDAA DevKit keys are reserved for approved partners. Do not treat this ZIP as a replacement for developer approval or a key. VIDAA App Store distribution follows VIDAA's onboarding and evaluation process.
 
 The app and the TV firmware's installation method still need testing on the physical television. This package has not been installed on the user's TV from this workspace.
+
+## Coloured remote controls
+
+The public 270-card app is at https://kelhaloui.github.io/ayah/270/.
+
+| Screen | Red / 1 | Green / 2 | Yellow / 3 | Blue / 4 |
+| --- | --- | --- | --- | --- |
+| Word card | Previous word | Next word | Show/hide picture | Help me read |
+| Letter builder | Back to card | Add a letter | Watch/pause | Restart |
+| My words | Back to card | Choose highlighted | Previous page | Next page |
+| Grown-ups | Back | Letter colours | Sound hints | Reading guide |
+| Reading guide | Back to cards | Choose highlighted | Page up | Page down |
+
+Cards and collection pages wrap from the end to the start and back. Each new card still starts with its word visible and picture hidden. When the word is hidden, yellow restores it before toggling the picture. Help me read is available while the word is visible. The app uses one action per press, so holding a colour key does not skip several words or toggle a picture repeatedly.
+
+The app recognises standard colour key codes 403–406, colour key names, and numbers 1–4. TV firmware may keep some buttons for its own menus; use the number fallback or arrows and OK if a colour press does not reach the app. Physical remote behaviour still needs checking on the television.
 
 ## Local preview
 
@@ -47,4 +63,4 @@ The collection has 265 illustrated Qur'anic vocabulary cards and 5 personal name
 - Current developer-key requirements: https://vidaasupport.freshdesk.com/support/solutions/articles/80001216027-securecode-requests
 - Current app-provider onboarding: https://vidaasupport.freshdesk.com/support/solutions/articles/80001216175-new-app-partner-onboarding
 
-Generated from the existing Little Ayah source by scripts/build_tv_app.mjs. Do not edit this generated copy; change the source and rebuild it.
+This directory began as an export from the Little Ayah source. The GitHub 270-card edition now keeps its editable TV runtime here, with regression tests in `../tests/`. After changing the runtime, run `node --test tests/remote.test.mjs tests/app-remote.test.mjs` and `node scripts/refresh-270-release.mjs` from the repository root to update the offline cache revision, build information and checksums. The separate 70-card root edition has its own build process.
