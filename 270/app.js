@@ -25,6 +25,7 @@
   var speechTimer = null;
   var speechUtterance = null;
   var remote = null;
+  var remoteCheck = null;
   var storageAvailable = true;
   var settingsReturnView = 'learn';
   var ASSET_PREFIX = './';
@@ -145,15 +146,16 @@ function categoriesForWords(items, configured) {
     if (next !== 'builder') stopBuild();
     stopSpeech();
     view = next;
-    var views = ['learn', 'collection', 'builder', 'settings'];
+    var views = ['learn', 'collection', 'builder', 'settings', 'remote'];
     for (var i = 0; i < views.length; i++) show('tv-' + views[i], views[i] === view);
     show('tv-collection-open', view === 'learn');
-    show('tv-settings-open', view !== 'settings');
+    show('tv-settings-open', view !== 'settings' && view !== 'remote');
     if (view === 'collection') renderCollection();
     if (view === 'settings') renderSettings();
     refresh(focus || defaultFocus());
   }
   function defaultFocus() {
+    if (view === 'remote') return byId('tv-remote-back');
     if (view === 'builder') return byId('tv-watch');
     if (view === 'collection') return byId('tv-grid').querySelector('button') || byId('tv-collection-back');
     if (view === 'settings') return byId('tv-colors');
@@ -288,6 +290,7 @@ function categoriesForWords(items, configured) {
     }
   }
   function useShortcut(index) {
+    if (view === 'remote') return;
     var id = shortcuts[view][index];
     var button = id === 'tv-choose-hint' ? remote.refresh() : byId(id);
     if (button && !button.disabled && !button.hidden && button.click) button.click();
@@ -314,6 +317,12 @@ function categoriesForWords(items, configured) {
   click('tv-collection-open', function () { page = 0; setView('collection'); });
   click('tv-settings-open', function () { settingsReturnView = view; setView('settings'); });
   click('tv-settings-back', function () { if (settingsReturnView === 'collection') setView('collection'); else if (settingsReturnView === 'builder') { renderBuilder(); setView('builder'); } else returnToCard(); });
+  click('tv-remote-open', function () {
+    if (remoteCheck) remoteCheck.reset();
+    setView('remote');
+  });
+  click('tv-remote-back', function () { setView('settings', byId('tv-remote-open')); });
+  click('tv-remote-reset', function () { if (remoteCheck) remoteCheck.reset(); });
   click('tv-collection-back', returnToCard); click('tv-builder-back', returnToCard);
   click('tv-page-previous', function () { page = (page + pages - 1) % pages; renderCollection(); refresh(byId('tv-grid').querySelector('button')); });
   click('tv-page-next', function () { page = (page + 1) % pages; renderCollection(); refresh(byId('tv-grid').querySelector('button')); });
@@ -341,6 +350,11 @@ function categoriesForWords(items, configured) {
   window.addEventListener('pagehide', function () { stopBuild(); stopSpeech(); }, false);
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { if (view === 'settings') renderSettings(); });
   byId('tv-loading').hidden = true;
+  if (window.LittleAyahRemoteCheck) remoteCheck = window.LittleAyahRemoteCheck.create({
+    document: document,
+    isActive: function () { return view === 'remote'; },
+    keyForEvent: window.LittleAyahRemote.keyForEvent
+  });
   markShortcuts();
   renderCard(); show('tv-learn', true);
   remote = window.LittleAyahRemote.create({
@@ -348,6 +362,7 @@ function categoriesForWords(items, configured) {
     getDefault: defaultFocus,
     onColour: useShortcut,
     onBack: function () {
+      if (view === 'remote') { setView('settings', byId('tv-remote-open')); return true; }
       if (view === 'settings') { byId('tv-settings-back').click(); return true; }
       if (view !== 'learn') { returnToCard(); return true; }
       if (pictureVisible || !wordVisible) { returnToCard(); return true; }

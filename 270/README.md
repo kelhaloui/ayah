@@ -1,6 +1,6 @@
 # Little Ayah TV — standalone web app
 
-Version 1.6.0; export revision b170f1b4204c0d84.
+Version 1.6.1; export revision 25ef24d574907a5a.
 
 ## What this package is
 
@@ -34,6 +34,12 @@ The public 270-card app is at https://kelhaloui.github.io/ayah/270/.
 Cards and collection pages wrap from the end to the start and back. Each new card still starts with its word visible and picture hidden. When the word is hidden, yellow restores it before toggling the picture. Help me read is available while the word is visible. The app uses one action per press, so holding a colour key does not skip several words or toggle a picture repeatedly.
 
 The app recognises standard colour key codes 403–406, colour key names, and numbers 1–4. TV firmware may keep some buttons for its own menus; use the number fallback or arrows and OK if a colour press does not reach the app. Physical remote behaviour still needs checking on the television.
+
+## Checking physical colour buttons
+
+Version 1.6.1 adds **Grown-ups → Check remote buttons** on the flashcard page. Press the physical red, green, yellow and blue buttons; their indicators confirm recognised colour signals. Number shortcuts are identified separately. The panel shows the latest keyboard event types and codes so an unrecognised remote can be diagnosed without guessing a mapping. The test runs only while this screen is open, keeps no saved log and sends nothing online.
+
+The colour-code handler matches the previous 70-card edition. This diagnostic release does not claim that the reported physical-button issue has been resolved: the next step is to inspect the signals actually delivered by the television.
 
 ## Local preview
 

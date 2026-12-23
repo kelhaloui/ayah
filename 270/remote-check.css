@@ -1,0 +1,48 @@
+/* Local remote-check screen, sized for television and phone browsers. */
+.remote-check-panel {
+  background: #fff; border: 1px solid #dce7d8; border-radius: 22px;
+  padding: 22px 26px; margin: 16px 0;
+}
+.remote-check-summary, .remote-check-result {
+  min-height: 2.8em; font-size: 1.05rem; line-height: 1.45;
+  font-weight: 700; margin: 0 0 18px;
+}
+.remote-check-statuses, .remote-check-colours { display: flex; flex-wrap: wrap; margin: 0 -6px 18px; }
+.remote-check-status, .remote-check-colours > span {
+  display: block; flex: 1; min-width: 150px; margin: 6px;
+  padding: 14px 12px; border: 1px solid #d9e3d7; border-left: 8px solid;
+  border-radius: 10px; background: #f6f8f4; color: #294336;
+  font-size: .92rem; font-weight: 700;
+}
+.remote-check-colours > .remote-check-red, .remote-check-red { border-left-color: #d52c3b; }
+.remote-check-colours > .remote-check-green, .remote-check-green { border-left-color: #16864c; }
+.remote-check-colours > .remote-check-yellow, .remote-check-yellow { border-left-color: #c59b00; }
+.remote-check-colours > .remote-check-blue, .remote-check-blue { border-left-color: #256ae0; }
+.remote-check-status[data-received="true"], .remote-check-colours > [data-received="true"] { background: #e4f2df; }
+.remote-check-colours > [data-received="true"]::after { content: ' ✓'; }
+.remote-check-panel > .button { margin-top: 14px; }
+.remote-check-details { margin-top: 18px; }
+.remote-check-details h2 { font-size: 1rem; margin-bottom: 6px; }
+.remote-check-count { color: #526d5d; font-size: .8rem; margin: 0 0 10px; }
+.remote-check-events {
+  white-space: pre-wrap; word-wrap: break-word; overflow-wrap: anywhere;
+  background: #edf3e9; border: 1px solid #dce7d8; border-radius: 12px;
+  color: #243e39; font: .76rem/1.5 monospace; padding: 16px;
+  max-height: 29vh; overflow: auto; margin: 0;
+}
+.remote-check-note { font-size: .82rem; color: #526d5d; line-height: 1.5; margin-bottom: 0; }
+.remote-check-actions { display: flex; flex-wrap: wrap; margin: 16px -6px 0; }
+.remote-check-actions > .button { margin: 6px; }
+@media (max-height: 780px) and (min-width: 850px) {
+  .remote-check-panel { padding: 16px 20px; }
+  .remote-check-statuses, .remote-check-colours { margin-bottom: 10px; }
+  .remote-check-status, .remote-check-colours > span { padding: 11px 10px; }
+  .remote-check-summary, .remote-check-result { margin-bottom: 10px; }
+  .remote-check-events { max-height: 24vh; padding: 12px; }
+}
+@media (max-width: 849px) {
+  .remote-check-panel { padding: 18px 15px; }
+  .remote-check-summary, .remote-check-result { font-size: 1rem; }
+  .remote-check-status, .remote-check-colours > span { flex: none; min-width: 0; width: calc(50% - 12px); font-size: .84rem; }
+  .remote-check-events { max-height: 40vh; font-size: .72rem; padding: 12px; }
+}

@@ -1,7 +1,7 @@
 {
   "name": "Little Ayah TV",
-  "version": "1.6.0",
-  "revision": "b170f1b4204c0d84",
+  "version": "1.6.1",
+  "revision": "25ef24d574907a5a",
   "package_type": "portable-web-app",
   "entry": "index.html",
   "card_count": 270,

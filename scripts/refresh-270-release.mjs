@@ -24,7 +24,7 @@ for (const file of files) {
 const revision = digest.digest('hex').slice(0, 16);
 const infoPath = join(root, 'build-info.json');
 const info = JSON.parse(readFileSync(infoPath, 'utf8'));
-info.version = '1.6.0';
+info.version = '1.6.1';
 info.revision = revision;
 info.colour_remote_controls = true;
 info.number_key_fallback = '1–4';

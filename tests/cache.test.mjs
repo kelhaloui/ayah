@@ -41,7 +41,7 @@ test('installing versioned runtime assets makes them available offline by canoni
   const stored = [...stores.values()][0];
   online = false;
 
-  for (const filename of ['styles.css', 'remote-controls.css', 'remote.js', 'app.js', 'guide.js']) {
+  for (const filename of ['styles.css', 'remote-controls.css', 'remote-check.css', 'remote-check.js', 'remote.js', 'app.js', 'guide.js']) {
     const canonical = new URL(filename, scope).href;
     const versioned = canonical + '?v=' + version;
     assert.ok(requested.includes(versioned), filename + ' was fetched with its release version');
