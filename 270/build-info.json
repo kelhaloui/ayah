@@ -1,0 +1,13 @@
+{
+  "name": "Little Ayah TV",
+  "version": "1.5.0",
+  "revision": "1df5c6c1c9a3083a",
+  "package_type": "portable-web-app",
+  "entry": "index.html",
+  "card_count": 270,
+  "name_card_count": 5,
+  "shaped_string_count": 1083,
+  "authentication_in_app": false,
+  "physical_tv_installation_verified": false,
+  "note": "This metadata is descriptive; it is not a VIDAA installer manifest."
+}

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#237b69">
+  <meta name="description" content="Little Ayah for your television. Practise Arabic word cards with your remote control.">
+  <title>Little Ayah · TV</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./assets/icon-180.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div id="little-ayah-tv" class="tv-shell">
+  <header class="tv-header">
+    <div class="tv-brand"><img src="./assets/icon.svg" alt="" width="54" height="54"><div>little ayah <span class="tv-badge">TV</span><small>Little words. Wonderful discoveries.</small></div></div>
+    <div class="tv-header-right"><span id="tv-progress" class="tv-progress">Your reading stars</span><button id="tv-collection-open" class="quiet-button">My words</button><button id="tv-settings-open" class="quiet-button">Grown-ups</button></div>
+  </header>
+  <main>
+    <p id="tv-loading" class="loading-note" role="status">Getting your word cards ready…</p>
+    <section id="tv-learn" class="tv-view" aria-label="Flashcard practice" hidden>
+      <div class="study-stage">
+        <article class="word-panel">
+          <div class="panel-top"><span id="tv-count" class="eyebrow">YOUR WORD CARD</span><span id="tv-kind" class="name-badge" hidden>Name card</span></div>
+          <div class="word-centre"><div id="tv-word" class="reading-word" lang="ar" dir="rtl"></div><div id="tv-word-cover" class="word-cover" hidden><h1>What do you see?</h1><p>Have a go, then choose Show word.</p></div><p id="tv-hint" class="sound-hint" hidden></p></div>
+          <div class="word-bottom"><button id="tv-mastery" class="star-button" aria-pressed="false">I can read this word!</button><button id="tv-hide-word" class="text-button">Hide word</button></div>
+        </article>
+        <aside id="tv-picture-panel" class="picture-panel">
+          <div id="tv-picture-cover" class="picture-cover"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 6 7 18 19 8-19 8-7 18-7-18L6 32l19-8Z" fill="none" stroke="currentColor" stroke-width="3"/></svg><h2>Your turn to read</h2><p>Choose <strong>Show picture</strong><br>for a little clue.</p></div>
+          <div id="tv-picture" class="tv-illustration" hidden></div>
+          <p id="tv-meaning" class="picture-meaning" hidden></p>
+        </aside>
+      </div>
+      <div class="card-controls"><button id="tv-previous" class="button secondary">Previous</button><button id="tv-picture-toggle" class="button primary" aria-pressed="false">Show picture</button><button id="tv-builder-open" class="button secondary">Help me read</button><button id="tv-next" class="button next-button">Next word</button></div>
+    </section>
+
+    <section id="tv-collection" class="tv-view" aria-labelledby="tv-collection-title" hidden>
+      <div class="view-heading"><div><h1 id="tv-collection-title">Choose a little word</h1><p>Pictures help you choose. Each card starts with its word.</p></div><button id="tv-collection-back" class="button secondary">Back to my card</button></div>
+      <div id="tv-categories" class="categories" role="group" aria-label="Card groups"></div>
+      <div id="tv-grid" class="tv-grid"></div>
+      <p id="tv-empty" class="empty-note" hidden>You have read every card in this group. Choose another group, or select All cards.</p>
+      <div class="collection-controls"><button id="tv-page-previous" class="button secondary">Previous page</button><button id="tv-practice" class="button secondary" aria-pressed="false">Still practising</button><p id="tv-page-count" role="status"></p><button id="tv-page-next" class="button secondary">Next page</button></div>
+    </section>
+
+    <section id="tv-builder" class="tv-view" aria-labelledby="tv-builder-title" hidden>
+      <div class="view-heading"><div><h1 id="tv-builder-title">One letter at a time</h1><p>Start on the right. Choose a letter with OK.</p></div><button id="tv-builder-back" class="button secondary">Back to my card</button></div>
+      <div id="tv-letters" class="letter-tray" dir="rtl" role="group" aria-label="Letters in reading order, from right to left"></div>
+      <div class="builder-panels">
+        <div class="assembly-panel"><div class="panel-top"><span class="eyebrow">JOINING THE LETTERS</span><span id="tv-built-count"></span></div><div id="tv-assembly" class="reading-word assembly-word" lang="ar" dir="rtl"></div><div class="build-controls"><button id="tv-watch" class="button primary">Watch it grow</button><button id="tv-add" class="button secondary">Start step by step</button><button id="tv-restart" class="button secondary">Restart</button></div></div>
+        <div class="lesson-panel"><h2 id="tv-letter-name"></h2><div class="letter-comparison"><div><span>On its own</span><div id="tv-isolated" class="sample-letter" lang="ar" dir="rtl"></div></div><div><span id="tv-context-label">In the word</span><div id="tv-contextual" class="sample-letter" lang="ar" dir="rtl"></div></div></div><p id="tv-letter-note"></p></div>
+      </div>
+      <p id="tv-joining-note" class="joining-note"></p>
+      <p id="tv-sound-note" class="sound-note"></p>
+    </section>
+
+    <section id="tv-settings" class="tv-view" aria-labelledby="tv-settings-title" hidden>
+      <div class="view-heading"><div><h1 id="tv-settings-title">A little help for grown-ups</h1><p>Read together, one happy word at a time.</p></div><button id="tv-settings-back" class="button secondary">Back to my card</button></div>
+      <div class="settings-panels"><div class="settings-panel"><h2>Make it theirs</h2><button id="tv-colors" class="setting-button" aria-pressed="true"><span>Colour the letters</span><strong>On</strong></button><button id="tv-hints" class="setting-button" aria-pressed="false"><span>English sound hints</span><strong>Off</strong></button><p class="small-note">Sound hints appear with the picture. Vowel marks keep their letter’s colour.</p><button id="tv-listen" class="button secondary">Try the Arabic device voice</button><p id="tv-voice-note" class="small-note">An optional synthetic voice, when this TV has one. Check its pronunciation before teaching from it.</p><p class="small-note">Reading stars stay in this browser. They do not automatically sync with your iPhone.</p></div>
+        <div class="settings-panel"><h2>Use your remote</h2><dl class="remote-instructions"><dt>Arrow buttons</dt><dd>Move the gold highlight.</dd><dt>OK</dt><dd>Choose the highlighted button.</dd><dt>Back / Return</dt><dd>Go back one screen.</dd></dl><p>Every new card shows the Arabic word and hides the picture. Choose <strong>Show picture</strong> for a clue, or <strong>Help me read</strong> to explore the letters.</p><p class="small-note">In the TV Browser, save this page to Bookmarks. If offered, choose Add to Shortcuts to put it on your TV’s Home screen.</p><p id="tv-word-summary" class="small-note">Vowelled vocabulary and personal names for reading practice. Practise Qur’an recitation with a teacher.</p><a class="button secondary" href="./guide.html">Reading guide &amp; word sources</a></div></div>
+      <p class="version-note">Little Ayah TV · Version 1.5.0</p>
+    </section>
+  </main>
+  <footer class="tv-footer"><span><b>Arrows</b> to move <span class="footer-divider">·</span> <b>OK</b> to choose <span class="footer-divider">·</span> <b>Back</b> to return</span><span>Take your time. Every little word is a big step.</span></footer>
+</div>
+<div id="tv-toast" class="tv-toast" role="status" aria-live="polite" hidden></div>
+<div id="tv-announcement" class="sr-only" role="status" aria-live="polite"></div>
+<noscript><p class="loading-note">JavaScript is needed for the flashcards. Please enable it in the TV Browser.</p></noscript>
+<script src="./data.js"></script>
+<script src="./remote.js"></script>
+<script src="./app.js"></script>
+<script src="./register.js"></script>
+</body>
+</html>
