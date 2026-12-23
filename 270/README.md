@@ -1,6 +1,6 @@
 # Little Ayah TV — standalone web app
 
-Version 1.6.0; export revision 8d3ea0eb13adafc6.
+Version 1.6.0; export revision b170f1b4204c0d84.
 
 ## What this package is
 
@@ -63,4 +63,4 @@ The collection has 265 illustrated Qur'anic vocabulary cards and 5 personal name
 - Current developer-key requirements: https://vidaasupport.freshdesk.com/support/solutions/articles/80001216027-securecode-requests
 - Current app-provider onboarding: https://vidaasupport.freshdesk.com/support/solutions/articles/80001216175-new-app-partner-onboarding
 
-This directory began as an export from the Little Ayah source. The GitHub 270-card edition now keeps its editable TV runtime here, with regression tests in `../tests/`. After changing the runtime, run `node --test tests/remote.test.mjs tests/app-remote.test.mjs` and `node scripts/refresh-270-release.mjs` from the repository root to update the offline cache revision, build information and checksums. The separate 70-card root edition has its own build process.
+This directory began as an export from the Little Ayah source. The GitHub 270-card edition now keeps its editable TV runtime here, with regression tests in `../tests/`. After changing the runtime, run `node --test tests/*.test.mjs` and `node scripts/refresh-270-release.mjs` from the repository root to update the offline cache revision, build information and checksums. The separate 70-card root edition has its own build process.
