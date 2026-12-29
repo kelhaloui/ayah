@@ -1,6 +1,12 @@
 # Little Ayah TV — standalone web app
 
-Version 1.6.1; export revision 25ef24d574907a5a.
+Version 1.7.0; export revision afd2e78826cb357c.
+
+## Languages
+
+The cards and reading guide open in Arabic on a first visit. Choose **English** or **العربية** in the header to switch the interface. The browser remembers the choice independently of reading stars. Revealing the picture shows the English and French meanings together. Hiding the Arabic word also hides both meanings until the answer is revealed.
+
+The translations are in `languages.js`, keyed by the unique English meanings in the bundled card data. The app tests check that every card has a French label and Arabic reading notes.
 
 ## What this package is
 

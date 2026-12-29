@@ -2,9 +2,11 @@
 (function () {
   'use strict';
   var data = window.LITTLE_AYAH_TV_DATA;
+  var locale = window.LittleAyahLanguages;
+  var t = locale && locale.t;
   function byId(id) { return document.getElementById(id); }
-  if (!data || !window.LittleAyahRemote) {
-    byId('tv-loading').textContent = 'The cards could not load. Please reload this page while the TV is connected to the Internet.';
+  if (!data || !window.LittleAyahRemote || !locale) {
+    byId('tv-loading').textContent = 'تعذّر تحميل البطاقات. تحقّق من اتصالك ثم أعد تحميل الصفحة. / Unable to load cards. Check the connection and reload.';
     return;
   }
   var words = data.words;
@@ -42,7 +44,7 @@ function illustrationHTML(word, alt, prefix, lazy) {
     sprite.columns > 0 && sprite.rows > 0 && sprite.columns % 1 === 0 && sprite.rows % 1 === 0 &&
     sprite.column >= 0 && sprite.row >= 0 && sprite.column % 1 === 0 && sprite.row % 1 === 0 &&
     sprite.column < sprite.columns && sprite.row < sprite.rows;
-  if (sprite && !valid) return '<span class="illustration-art illustration-unavailable" role="img" aria-label="Picture unavailable">Picture unavailable</span>';
+  if (sprite && !valid) return '<span class="illustration-art illustration-unavailable">' + t('الصورة غير متاحة', 'Picture unavailable') + '</span>';
   if (valid) {
     return '<svg class="illustration-art sprite-illustration" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1 1" preserveAspectRatio="xMidYMid meet" focusable="false"' +
       (label ? ' role="img" aria-label="' + escape(label) + '"' : ' aria-hidden="true"') + '>' +
@@ -96,7 +98,7 @@ function categoriesForWords(items, configured) {
   function save() {
     state.hidePicture = true;
     try { localStorage.setItem(storageKey, JSON.stringify(state)); }
-    catch (error) { if (storageAvailable) toast('This TV cannot save progress. Your stars will last for this visit.'); storageAvailable = false; }
+    catch (error) { if (storageAvailable) toast(t('تعذّر حفظ التقدّم. ستبقى نجومك حتى تغادر الصفحة.', 'This TV cannot save progress. Your stars will last for this visit.')); storageAvailable = false; }
   }
   function show(id, visible) { byId(id).hidden = !visible; }
   function text(id, value) { byId(id).textContent = value; }
@@ -104,7 +106,7 @@ function categoriesForWords(items, configured) {
   function current() { return words[state.index]; }
   function shape(target, value) {
     byId(target).innerHTML = value ? data.shapes[value] || '' : '';
-    byId(target).setAttribute('aria-label', value || 'No letters added yet');
+    byId(target).setAttribute('aria-label', value || t('لم نضف أيّ حرف بعد', 'No letters added yet'));
   }
   function toast(message) {
     clearTimeout(toastTimer); text('tv-toast', message); show('tv-toast', true);
@@ -123,24 +125,28 @@ function categoriesForWords(items, configured) {
   function renderCard() {
     var word = current();
     colors();
-    text('tv-count', 'CARD ' + (state.index + 1) + ' OF ' + words.length);
+    var count = t('البطاقة ' + (state.index + 1) + ' من ' + words.length, 'CARD ' + (state.index + 1) + ' OF ' + words.length);
+    text('tv-count', count);
     show('tv-kind', word.kind === 'name' && wordVisible);
     show('tv-word', wordVisible); show('tv-word-cover', !wordVisible);
     shape('tv-word', wordVisible ? word.arabic : '');
     show('tv-picture', pictureVisible); show('tv-picture-cover', !pictureVisible);
-    byId('tv-picture').innerHTML = illustrationHTML(word, word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase(), ASSET_PREFIX, false);
+    byId('tv-picture').innerHTML = illustrationHTML(word, t(word.kind === 'name' ? 'شخصية مرسومة' : 'صورة ' + word.arabic, word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase()), ASSET_PREFIX, false);
     byId('tv-picture-panel').style.backgroundColor = pictureVisible ? word.theme : '#e6efe5';
-    show('tv-meaning', pictureVisible && wordVisible); text('tv-meaning', pictureVisible && wordVisible ? word.meaning : '');
+    var reveal = pictureVisible && wordVisible;
+    show('tv-meaning', reveal);
+    text('tv-english', reveal ? word.meaning : '');
+    text('tv-french', reveal ? locale.french[word.meaning] : '');
     show('tv-hint', wordVisible && pictureVisible && state.hints); text('tv-hint', wordVisible && pictureVisible && state.hints ? word.hint : '');
-    text('tv-picture-toggle', wordVisible ? (pictureVisible ? 'Hide picture' : 'Show picture') : 'Show word');
+    text('tv-picture-toggle', wordVisible ? (pictureVisible ? t('أخفِ الصورة', 'Hide picture') : t('أظهر الصورة', 'Show picture')) : t('أظهر الكلمة', 'Show word'));
     byId('tv-picture-toggle').setAttribute('aria-pressed', String(wordVisible && pictureVisible));
     show('tv-hide-word', wordVisible); show('tv-builder-open', wordVisible); show('tv-mastery', wordVisible);
     byId('tv-mastery').setAttribute('aria-pressed', String(isKnown(word.id)));
-    text('tv-mastery', isKnown(word.id) ? 'Reading star earned!' : 'I can read this word!');
+    text('tv-mastery', isKnown(word.id) ? t('حصلت على نجمة!', 'Reading star earned!') : t('أستطيع قراءتها!', 'I can read this word!'));
     byId('tv-previous').disabled = words.length < 2;
-    text('tv-next', state.index === words.length - 1 ? 'Start again' : 'Next word');
-    text('tv-progress', state.known.length + ' / ' + words.length + ' reading stars');
-    text('tv-announcement', 'Card ' + (state.index + 1) + ' of ' + words.length + '. ' + (wordVisible ? word.arabic : 'Choose Show word when you are ready.'));
+    text('tv-next', state.index === words.length - 1 ? t('ابدأ من جديد', 'Start again') : t('الكلمة التالية', 'Next word'));
+    text('tv-progress', t('نجوم القراءة ' + state.known.length + ' من ' + words.length, state.known.length + ' / ' + words.length + ' reading stars'));
+    text('tv-announcement', count + '. ' + (wordVisible ? word.arabic : t('اختر «أظهر الكلمة» عندما تكون مستعدًا.', 'Choose Show word when you are ready.')));
   }
   function setView(next, focus) {
     if (next !== 'builder') stopBuild();
@@ -173,7 +179,7 @@ function categoriesForWords(items, configured) {
   }
   function renderCategories() {
     var html = '';
-    for (var i = 0; i < categories.length; i++) html += '<button class="category-button" data-category="' + escapeHTML(categories[i][0]) + '" data-focus-key="category-' + escapeHTML(categories[i][0]) + '" aria-pressed="' + String(category === categories[i][0]) + '">' + escapeHTML(categories[i][1]) + '</button>';
+    for (var i = 0; i < categories.length; i++) html += '<button class="category-button" data-category="' + escapeHTML(categories[i][0]) + '" data-focus-key="category-' + escapeHTML(categories[i][0]) + '" aria-pressed="' + String(category === categories[i][0]) + '">' + escapeHTML(t(locale.categories[categories[i][0]] || categories[i][1], categories[i][1])) + '</button>';
     byId('tv-categories').innerHTML = html;
     if (categories.length > 7) byId('tv-collection').classList.add('expanded-categories');
     else byId('tv-collection').classList.remove('expanded-categories');
@@ -188,22 +194,29 @@ function categoriesForWords(items, configured) {
     var html = '';
     for (var j = page * pageSize; j < Math.min((page + 1) * pageSize, filtered.length); j++) {
       var index = filtered[j], word = words[index];
-      html += '<button class="collection-card" data-card="' + index + '" data-focus-key="card-' + word.id + '" aria-label="Open card ' + (index + 1) + ', ' + escapeHTML(word.kind === 'name' ? 'name card' : 'picture of ' + word.meaning.toLowerCase()) + '">' + illustrationHTML(word, '', ASSET_PREFIX, false) + '<span class="card-label">Card ' + (index + 1) + (word.kind === 'name' ? ' · Name' : '') + '</span>' + (isKnown(word.id) ? '<span class="card-star" aria-label="Reading star earned">&#9733;</span>' : '') + '</button>';
+      var title = t('البطاقة ', 'Card ') + (index + 1);
+      var desc = word.kind === 'name' ? t('بطاقة اسم', 'name card') : t('صورة ' + word.arabic, 'picture of ' + word.meaning.toLowerCase());
+      html += '<button class="collection-card" data-card="' + index + '" data-focus-key="card-' + word.id + '" aria-label="' +
+        escapeHTML(t('افتح ', 'Open ') + title + ' · ' + desc) + '">' + illustrationHTML(word, '', ASSET_PREFIX, false) +
+        '<span class="card-label">' + title + (word.kind === 'name' ? t(' · اسم', ' · Name') : '') + '</span>' +
+        (isKnown(word.id) ? '<span class="card-star" aria-label="' + t('حصلت على نجمة', 'Reading star earned') + '">&#9733;</span>' : '') + '</button>';
     }
     renderCategories(); byId('tv-grid').innerHTML = html;
     show('tv-empty', !filtered.length);
-    text('tv-page-count', filtered.length ? 'Page ' + (page + 1) + ' of ' + pages + ' · ' + filtered.length + ' cards' : '0 cards');
+    var pageText = t('الصفحة ' + (page + 1) + ' من ' + pages + ' · عدد البطاقات ' + filtered.length,
+      'Page ' + (page + 1) + ' of ' + pages + ' · ' + filtered.length + ' cards');
+    text('tv-page-count', filtered.length ? pageText : t('لا توجد بطاقات', '0 cards'));
     byId('tv-page-previous').disabled = pages < 2;
     byId('tv-page-next').disabled = pages < 2;
     byId('tv-practice').setAttribute('aria-pressed', String(practiceOnly));
-    text('tv-practice', practiceOnly ? 'Show all cards' : 'Still practising');
+    text('tv-practice', practiceOnly ? t('أظهر كل البطاقات', 'Show all cards') : t('أحتاج إلى تدريب', 'Still practising'));
   }
-  function stopBuild() { clearTimeout(buildTimer); buildTimer = null; text('tv-watch', 'Watch it grow'); }
+  function stopBuild() { clearTimeout(buildTimer); buildTimer = null; text('tv-watch', t('شاهد تكوين الكلمة', 'Watch it grow')); }
   function renderTray() {
     var letters = current().letters, html = '';
     for (var i = 0; i < letters.length; i++) {
       var letter = letters[i];
-      html += '<button class="letter-tile' + (i > 0 && letter.sourceIndex > letters[i - 1].sourceIndex + 1 ? ' word-break' : '') + '" data-letter-tile="' + i + '" data-focus-key="letter-' + i + '" aria-pressed="' + String(i === selectedLetter) + '" aria-label="' + escapeHTML(letter.name) + ', letter ' + (i + 1) + ' of ' + letters.length + '"><span class="tile-letter" lang="ar">' + data.shapes[letter.isolated] + '</span><span class="tile-label">' + escapeHTML(letter.name) + '</span>' + (i === 0 ? '<span class="tile-start">START</span>' : '') + '</button>';
+      html += '<button class="letter-tile' + (i > 0 && letter.sourceIndex > letters[i - 1].sourceIndex + 1 ? ' word-break' : '') + '" data-letter-tile="' + i + '" data-focus-key="letter-' + i + '" aria-pressed="' + String(i === selectedLetter) + '" aria-label="' + escapeHTML(locale.letterName(letter)) + t('، الحرف ', ', letter ') + (i + 1) + t(' من ', ' of ') + letters.length + '"><span class="tile-letter" lang="ar">' + data.shapes[letter.isolated] + '</span><span class="tile-label">' + escapeHTML(locale.letterName(letter)) + '</span>' + (i === 0 ? '<span class="tile-start">' + t('ابدأ', 'START') + '</span>' : '') + '</button>';
     }
     byId('tv-letters').innerHTML = html;
   }
@@ -213,14 +226,14 @@ function categoriesForWords(items, configured) {
     var partial = builtCount > 0 && builtCount < total;
     var letter = step && step.letters[selectedLetter] ? step.letters[selectedLetter] : word.letters[selectedLetter];
     if (step) shape('tv-assembly', step.text);
-    else byId('tv-assembly').innerHTML = '<span class="empty-assembly">Let’s add the first letter.</span>';
-    byId('tv-assembly').setAttribute('aria-label', step ? step.text : 'No letters added yet');
-    text('tv-built-count', builtCount + ' OF ' + total);
-    text('tv-add', builtCount === total ? 'Start step by step' : 'Add a letter');
-    text('tv-letter-name', letter.name);
+    else byId('tv-assembly').innerHTML = '<span class="empty-assembly">' + t('لنضف الحرف الأوّل.', 'Let’s add the first letter.') + '</span>';
+    byId('tv-assembly').setAttribute('aria-label', step ? step.text : t('لم نضف أيّ حرف بعد', 'No letters added yet'));
+    text('tv-built-count', builtCount + t(' من ', ' OF ') + total);
+    text('tv-add', builtCount === total ? t('ابدأ خطوة خطوة', 'Start step by step') : t('أضف حرفًا', 'Add a letter'));
+    text('tv-letter-name', locale.letterName(letter));
     shape('tv-isolated', letter.isolated); shape('tv-contextual', letter.contextual);
-    text('tv-context-label', partial ? 'Joined so far' : 'In the word'); text('tv-letter-note', letter.note);
-    text('tv-joining-note', word.joining); text('tv-sound-note', word.reading);
+    text('tv-context-label', partial ? t('حتى الآن', 'Joined so far') : t('في الكلمة', 'In the word')); text('tv-letter-note', locale.letterNote(letter));
+    text('tv-joining-note', locale.joining(word)); text('tv-sound-note', locale.reading(word));
     var tiles = byId('tv-letters').querySelectorAll('[data-letter-tile]');
     for (var i = 0; i < tiles.length; i++) tiles[i].setAttribute('aria-pressed', String(i === selectedLetter));
   }
@@ -231,7 +244,7 @@ function categoriesForWords(items, configured) {
   }
   function watchBuild() {
     if (buildTimer !== null) { stopBuild(); return; }
-    builtCount = 0; selectedLetter = 0; renderBuilder(); text('tv-watch', 'Pause');
+    builtCount = 0; selectedLetter = 0; renderBuilder(); text('tv-watch', t('توقّف مؤقتًا', 'Pause'));
     function step() {
       if (view !== 'builder') { stopBuild(); return; }
       builtCount++; selectedLetter = builtCount - 1; renderBuilder();
@@ -253,15 +266,16 @@ function categoriesForWords(items, configured) {
   function renderSettings() {
     var names = 0;
     for (var i = 0; i < words.length; i++) if (words[i].kind === 'name') names++;
-    text('tv-word-summary', words.length + ' cards: ' + (words.length - names) + ' Qur’anic vocabulary cards and ' + names + ' personal names. These are vowelled teaching forms; verse spellings and endings can differ. Practise Qur’an recitation with a teacher.');
-    text('tv-settings-back', settingsReturnView === 'builder' ? 'Back to letters' : settingsReturnView === 'collection' ? 'Back to my words' : 'Back to my card');
-    byId('tv-colors').setAttribute('aria-pressed', String(state.colors)); byId('tv-colors').querySelector('strong').textContent = state.colors ? 'On' : 'Off';
-    byId('tv-hints').setAttribute('aria-pressed', String(state.hints)); byId('tv-hints').querySelector('strong').textContent = state.hints ? 'On' : 'Off';
-    text('tv-voice-note', arabicVoice() ? 'An Arabic device voice is available. It is a synthetic aid, not a Qur’an reciter. Please check its pronunciation.' : 'No Arabic device voice is available here. You can use every card and the letter builder, and read together.');
+    text('tv-word-summary', t('تضمّ البطاقات ' + (words.length - names) + ' كلمة من مفردات القرآن و' + names + ' أسماء أشخاص. قد يختلف رسم الكلمة أو حركة آخرها في المصحف. تدرّب على التلاوة مع معلّم.',
+      words.length + ' cards: ' + (words.length - names) + ' Qur’anic vocabulary cards and ' + names + ' personal names. These are vowelled teaching forms. Verse spellings and endings can differ. Practise Qur’an recitation with a teacher.'));
+    text('tv-settings-back', settingsReturnView === 'builder' ? t('العودة إلى الحروف', 'Back to letters') : settingsReturnView === 'collection' ? t('العودة إلى كلماتي', 'Back to my words') : t('العودة إلى بطاقتي', 'Back to my card'));
+    byId('tv-colors').setAttribute('aria-pressed', String(state.colors)); byId('tv-colors').querySelector('strong').textContent = state.colors ? t('مفعّل', 'On') : t('معطّل', 'Off');
+    byId('tv-hints').setAttribute('aria-pressed', String(state.hints)); byId('tv-hints').querySelector('strong').textContent = state.hints ? t('مفعّل', 'On') : t('معطّل', 'Off');
+    text('tv-voice-note', arabicVoice() ? t('يتوفّر صوت عربي آلي. تحقّق من نطقه قبل استخدامه في التعليم.', 'An Arabic device voice is available. It is a synthetic aid, not a Qur’an reciter. Please check its pronunciation.') : t('لا يتوفّر صوت عربي على الجهاز. يمكنكم القراءة معًا واستخدام البطاقات وتدريب الحروف.', 'No Arabic device voice is available here. You can use every card and the letter builder, and read together.'));
   }
   function listen() {
     var voice = arabicVoice();
-    if (!voice) { toast('No Arabic voice is available on this TV. Read together, or use Help me read.'); return; }
+    if (!voice) { toast(t('لا يتوفّر صوت عربي. اقرؤوا معًا أو اختاروا «ساعدني على القراءة».', 'No Arabic voice is available on this TV. Read together, or use Help me read.')); return; }
     stopSpeech();
     speechUtterance = new window.SpeechSynthesisUtterance(current().arabic);
     speechUtterance.voice = voice; speechUtterance.lang = voice.lang; speechUtterance.rate = 0.7;
@@ -284,7 +298,7 @@ function categoriesForWords(items, configured) {
       for (i = 0; i < 4; i++) {
         button = byId(shortcuts[screen][i]);
         button.setAttribute('data-remote', String(i + 1));
-        button.setAttribute('title', names[i] + ' button or ' + (i + 1));
+        button.setAttribute('title', t('الزرّ ' + locale.colours[i] + ' أو ', names[i] + ' button or ') + (i + 1));
         button.setAttribute('aria-keyshortcuts', 'ColorF' + i + names[i] + ' ' + (i + 1));
       }
     }
@@ -310,8 +324,8 @@ function categoriesForWords(items, configured) {
   click('tv-builder-open', openBuilder);
   click('tv-mastery', function () {
     var index = state.known.indexOf(current().id);
-    if (index === -1) { state.known.push(current().id); toast('A reading star. Well done!'); }
-    else { state.known.splice(index, 1); toast('Ready for a little more practice.'); }
+    if (index === -1) { state.known.push(current().id); toast(t('أحسنت! حصلت على نجمة.', 'A reading star. Well done!')); }
+    else { state.known.splice(index, 1); toast(t('لنتدرّب على الكلمة مرّة أخرى.', 'Ready for a little more practice.')); }
     save(); renderCard(); refresh(byId('tv-mastery'));
   });
   click('tv-collection-open', function () { page = 0; setView('collection'); });
@@ -349,9 +363,22 @@ function categoriesForWords(items, configured) {
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stopBuild(); stopSpeech(); } }, false);
   window.addEventListener('pagehide', function () { stopBuild(); stopSpeech(); }, false);
   if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { if (view === 'settings') renderSettings(); });
+  locale.bind(function () {
+    // Keep the current position, answer visibility and progress when switching languages.
+    clearTimeout(toastTimer); show('tv-toast', false);
+    markShortcuts(); renderCard();
+    if (view === 'collection') renderCollection();
+    if (view === 'builder' || (view === 'settings' && settingsReturnView === 'builder')) {
+      renderTray(); renderBuilder();
+      if (buildTimer !== null) text('tv-watch', t('توقّف مؤقتًا', 'Pause'));
+    }
+    if (view === 'settings') renderSettings();
+    if (view === 'remote' && remoteCheck) remoteCheck.reset();
+    refresh(byId('tv-language'));
+  });
   byId('tv-loading').hidden = true;
   if (window.LittleAyahRemoteCheck) remoteCheck = window.LittleAyahRemoteCheck.create({
-    document: document,
+    document: document, locale: locale,
     isActive: function () { return view === 'remote'; },
     keyForEvent: window.LittleAyahRemote.keyForEvent
   });

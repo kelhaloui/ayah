@@ -1,15 +1,15 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#237b69">
-  <meta name="description" content="Little Ayah for your television. Practise Arabic word cards with your remote control.">
-  <title>Little Ayah · TV</title>
+  <meta name="description" content="تعلّم قراءة ٢٧٠ كلمة عربية بالصور والحركات، مع المعاني بالإنجليزية والفرنسية.">
+  <title data-en="Little Ayah · TV">آية الصغيرة · بطاقات الكلمات</title>
   <link rel="icon" href="./assets/icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="./styles.css?v=1.6.1">
-  <link rel="stylesheet" href="./remote-controls.css?v=1.6.1">
-  <link rel="stylesheet" href="./remote-check.css?v=1.6.1">
+  <link rel="stylesheet" href="./styles.css?v=1.7.0">
+  <link rel="stylesheet" href="./remote-controls.css?v=1.7.0">
+  <link rel="stylesheet" href="./remote-check.css?v=1.7.0">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="apple-touch-icon" href="./assets/icon-180.png">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -17,74 +17,78 @@
 <body>
 <div id="little-ayah-tv" class="tv-shell">
   <header class="tv-header">
-    <div class="tv-brand"><img src="./assets/icon.svg" alt="" width="54" height="54"><div>little ayah <span class="tv-badge">TV</span><small>Little words. Wonderful discoveries.</small></div></div>
-    <div class="tv-header-right"><span id="tv-progress" class="tv-progress">Your reading stars</span><button id="tv-collection-open" class="quiet-button">My words</button><button id="tv-settings-open" class="quiet-button">Grown-ups</button></div>
+    <div class="tv-brand"><img src="./assets/icon.svg" alt="" width="54" height="54"><div data-en="little ayah &lt;span class=&quot;tv-badge&quot;&gt;TV&lt;/span&gt;&lt;small&gt;Little words. Wonderful discoveries.&lt;/small&gt;">آية الصغيرة <span class="tv-badge">بطاقات</span><small>كلمات صغيرة واكتشافات رائعة</small></div></div>
+    <div class="tv-header-right"><span id="tv-progress" class="tv-progress" data-en="Your reading stars">نجوم القراءة</span><button id="tv-collection-open" class="quiet-button" data-en="My words">كلماتي</button><button id="tv-settings-open" class="quiet-button" data-en="Grown-ups">للأهل</button><button id="tv-language" class="quiet-button" lang="en">English</button></div>
   </header>
   <main>
-    <p id="tv-loading" class="loading-note" role="status">Getting your word cards ready…</p>
-    <section id="tv-learn" class="tv-view" aria-label="Flashcard practice" hidden>
+    <p id="tv-loading" class="loading-note" role="status" data-en="Getting your word cards ready…">نجهّز بطاقاتك…</p>
+    <section id="tv-learn" class="tv-view" aria-label="تدريب على قراءة البطاقات" data-label-en="Flashcard practice" hidden>
       <div class="study-stage">
         <article class="word-panel">
-          <div class="panel-top"><span id="tv-count" class="eyebrow">YOUR WORD CARD</span><span id="tv-kind" class="name-badge" hidden>Name card</span></div>
-          <div class="word-centre"><div id="tv-word" class="reading-word" lang="ar" dir="rtl"></div><div id="tv-word-cover" class="word-cover" hidden><h1>What do you see?</h1><p>Have a go, then choose Show word.</p></div><p id="tv-hint" class="sound-hint" hidden></p></div>
-          <div class="word-bottom"><button id="tv-mastery" class="star-button" aria-pressed="false">I can read this word!</button><button id="tv-hide-word" class="text-button">Hide word</button></div>
+          <div class="panel-top"><span id="tv-count" class="eyebrow" data-en="YOUR WORD CARD">بطاقة الكلمة</span><span id="tv-kind" class="name-badge" hidden data-en="Name card">اسم شخص</span></div>
+          <div class="word-centre"><div id="tv-word" class="reading-word" lang="ar" dir="rtl"></div><div id="tv-word-cover" class="word-cover" hidden><h1 data-en="What do you see?">ماذا ترى؟</h1><p data-en="Have a go, then choose Show word.">حاول أولًا، ثم اختر «أظهر الكلمة».</p></div><p dir="ltr" lang="en" id="tv-hint" class="sound-hint" hidden></p></div>
+          <div class="word-bottom"><button id="tv-mastery" class="star-button" aria-pressed="false" data-en="I can read this word!">أستطيع قراءتها!</button><button id="tv-hide-word" class="text-button" data-en="Hide word">أخفِ الكلمة</button></div>
         </article>
         <aside id="tv-picture-panel" class="picture-panel">
-          <div id="tv-picture-cover" class="picture-cover"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 6 7 18 19 8-19 8-7 18-7-18L6 32l19-8Z" fill="none" stroke="currentColor" stroke-width="3"/></svg><h2>Your turn to read</h2><p>Choose <strong>Show picture</strong><br>for a little clue.</p></div>
+          <div id="tv-picture-cover" class="picture-cover"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="m32 6 7 18 19 8-19 8-7 18-7-18L6 32l19-8Z" fill="none" stroke="currentColor" stroke-width="3"/></svg><h2 data-en="Your turn to read">حان دورك لتقرأ</h2><p data-en="Choose &lt;strong&gt;Show picture&lt;/strong&gt;&lt;br&gt;for a little clue.">اختر <strong>أظهر الصورة</strong><br>لتعرف المعنى.</p></div>
           <div id="tv-picture" class="tv-illustration" hidden></div>
-          <p id="tv-meaning" class="picture-meaning" hidden></p>
+          <div id="tv-meaning" class="picture-meaning" dir="ltr" hidden>
+            <span class="gloss" lang="en"><small>EN</small><span id="tv-english"></span></span>
+            <span class="gloss" lang="fr"><small>FR</small><span id="tv-french"></span></span>
+          </div>
         </aside>
       </div>
-      <div class="card-controls"><button id="tv-previous" class="button secondary">Previous</button><button id="tv-next" class="button next-button">Next word</button><button id="tv-picture-toggle" class="button primary" aria-pressed="false">Show picture</button><button id="tv-builder-open" class="button secondary">Help me read</button></div>
+      <div class="card-controls"><button id="tv-previous" class="button secondary" data-en="Previous">السابقة</button><button id="tv-next" class="button next-button" data-en="Next word">الكلمة التالية</button><button id="tv-picture-toggle" class="button primary" aria-pressed="false" data-en="Show picture">أظهر الصورة</button><button id="tv-builder-open" class="button secondary" data-en="Help me read">ساعدني على القراءة</button></div>
     </section>
 
     <section id="tv-collection" class="tv-view" aria-labelledby="tv-collection-title" hidden>
-      <div class="view-heading"><div><h1 id="tv-collection-title">Choose a little word</h1><p>Pictures help you choose. Each card starts with its word.</p></div><button id="tv-collection-back" class="button secondary">Back to my card</button></div>
-      <div id="tv-categories" class="categories" role="group" aria-label="Card groups"></div>
+      <div class="view-heading"><div><h1 id="tv-collection-title" data-en="Choose a little word">اختر كلمة</h1><p data-en="Pictures help you choose. Each card starts with its word.">اختر صورة. تظهر الكلمة أولًا على البطاقة.</p></div><button id="tv-collection-back" class="button secondary" data-en="Back to my card">العودة إلى بطاقتي</button></div>
+      <div id="tv-categories" class="categories" role="group" aria-label="مجموعات البطاقات" data-label-en="Card groups"></div>
       <div id="tv-grid" class="tv-grid"></div>
-      <p id="tv-empty" class="empty-note" hidden>You have read every card in this group. Choose another group, or select All cards.</p>
-      <div class="collection-controls"><span class="select-hint" id="tv-choose-hint">Choose highlighted</span><button id="tv-page-previous" class="button secondary">Previous page</button><button id="tv-practice" class="button secondary" aria-pressed="false">Still practising</button><p id="tv-page-count" role="status"></p><button id="tv-page-next" class="button secondary">Next page</button></div>
+      <p id="tv-empty" class="empty-note" hidden data-en="You have read every card in this group. Choose another group, or select All cards.">قرأت كل بطاقات هذه المجموعة. اختر مجموعة أخرى أو «كل البطاقات».</p>
+      <div class="collection-controls"><span class="select-hint" id="tv-choose-hint" data-en="Choose highlighted">اختر المحدّد</span><button id="tv-page-previous" class="button secondary" data-en="Previous page">الصفحة السابقة</button><button id="tv-practice" class="button secondary" aria-pressed="false" data-en="Still practising">أحتاج إلى تدريب</button><p id="tv-page-count" role="status"></p><button id="tv-page-next" class="button secondary" data-en="Next page">الصفحة التالية</button></div>
     </section>
 
     <section id="tv-builder" class="tv-view" aria-labelledby="tv-builder-title" hidden>
-      <div class="view-heading"><div><h1 id="tv-builder-title">One letter at a time</h1><p>Start on the right. Choose a letter with OK.</p></div><button id="tv-builder-back" class="button secondary">Back to my card</button></div>
-      <div id="tv-letters" class="letter-tray" dir="rtl" role="group" aria-label="Letters in reading order, from right to left"></div>
+      <div class="view-heading"><div><h1 id="tv-builder-title" data-en="One letter at a time">حرفًا حرفًا</h1><p data-en="Start on the right. Choose a letter with OK.">ابدأ من اليمين. اختر حرفًا بزرّ الموافقة.</p></div><button id="tv-builder-back" class="button secondary" data-en="Back to my card">العودة إلى بطاقتي</button></div>
+      <div id="tv-letters" class="letter-tray" dir="rtl" role="group" aria-label="الحروف بترتيب القراءة من اليمين إلى اليسار" data-label-en="Letters in reading order, from right to left"></div>
       <div class="builder-panels">
-        <div class="assembly-panel"><div class="panel-top"><span class="eyebrow">JOINING THE LETTERS</span><span id="tv-built-count"></span></div><div id="tv-assembly" class="reading-word assembly-word" lang="ar" dir="rtl"></div><div class="build-controls"><button id="tv-watch" class="button primary">Watch it grow</button><button id="tv-add" class="button secondary">Start step by step</button><button id="tv-restart" class="button secondary">Restart</button></div></div>
-        <div class="lesson-panel"><h2 id="tv-letter-name"></h2><div class="letter-comparison"><div><span>On its own</span><div id="tv-isolated" class="sample-letter" lang="ar" dir="rtl"></div></div><div><span id="tv-context-label">In the word</span><div id="tv-contextual" class="sample-letter" lang="ar" dir="rtl"></div></div></div><p id="tv-letter-note"></p></div>
+        <div class="assembly-panel"><div class="panel-top"><span class="eyebrow" data-en="JOINING THE LETTERS">وصل الحروف</span><span id="tv-built-count"></span></div><div id="tv-assembly" class="reading-word assembly-word" lang="ar" dir="rtl"></div><div class="build-controls"><button id="tv-watch" class="button primary" data-en="Watch it grow">شاهد تكوين الكلمة</button><button id="tv-add" class="button secondary" data-en="Start step by step">ابدأ خطوة خطوة</button><button id="tv-restart" class="button secondary" data-en="Restart">من البداية</button></div></div>
+        <div class="lesson-panel"><h2 id="tv-letter-name"></h2><div class="letter-comparison"><div><span data-en="On its own">منفردًا</span><div id="tv-isolated" class="sample-letter" lang="ar" dir="rtl"></div></div><div><span id="tv-context-label" data-en="In the word">في الكلمة</span><div id="tv-contextual" class="sample-letter" lang="ar" dir="rtl"></div></div></div><p id="tv-letter-note"></p></div>
       </div>
       <p id="tv-joining-note" class="joining-note"></p>
       <p id="tv-sound-note" class="sound-note"></p>
     </section>
 
     <section id="tv-settings" class="tv-view" aria-labelledby="tv-settings-title" hidden>
-      <div class="view-heading"><div><h1 id="tv-settings-title">A little help for grown-ups</h1><p>Read together, one happy word at a time.</p></div><button id="tv-settings-back" class="button secondary">Back to my card</button></div>
-      <div class="settings-panels"><div class="settings-panel"><h2>Make it theirs</h2><button id="tv-colors" class="setting-button" aria-pressed="true"><span>Colour the letters</span><strong>On</strong></button><button id="tv-hints" class="setting-button" aria-pressed="false"><span>English sound hints</span><strong>Off</strong></button><p class="small-note">Sound hints appear with the picture. Vowel marks keep their letter’s colour.</p><button id="tv-listen" class="button secondary">Try the Arabic device voice</button><p id="tv-voice-note" class="small-note">An optional synthetic voice, when this TV has one. Check its pronunciation before teaching from it.</p><p class="small-note">Reading stars stay in this browser. They do not automatically sync with your iPhone.</p><button id="tv-remote-open" class="button secondary">Check remote buttons</button></div>
-        <div class="settings-panel"><h2>Use your remote</h2><dl class="remote-instructions"><dt>Colours or 1–4</dt><dd>Match the coloured numbers on screen.</dd><dt>Arrow buttons</dt><dd>Move the gold highlight.</dd><dt>OK</dt><dd>Choose the highlighted button.</dd><dt>Back / Return</dt><dd>Go back one screen.</dd></dl><p>On a card: <strong>red</strong> goes back, <strong>green</strong> goes forward, <strong>yellow</strong> shows or hides the picture, and <strong>blue</strong> opens Help me read.</p><p class="small-note">If your TV uses a colour button for its own menu, use the matching number 1–4, or the arrows and OK. Save this page to the TV Browser’s Bookmarks.</p><p id="tv-word-summary" class="small-note">Vowelled vocabulary and personal names for reading practice. Practise Qur’an recitation with a teacher.</p><a id="tv-guide-open" class="button secondary" href="./guide.html">Reading guide &amp; word sources</a></div></div>
-      <p class="version-note">Little Ayah TV · Version 1.6.1</p>
+      <div class="view-heading"><div><h1 id="tv-settings-title" data-en="A little help for grown-ups">إرشادات للأهل</h1><p data-en="Read together, one happy word at a time.">اقرؤوا معًا، كلمةً كلمة.</p></div><button id="tv-settings-back" class="button secondary" data-en="Back to my card">العودة إلى بطاقتي</button></div>
+      <div class="settings-panels"><div class="settings-panel"><h2 data-en="Make it theirs">إعدادات القراءة</h2><button id="tv-colors" class="setting-button" aria-pressed="true"><span data-en="Colour the letters">تلوين الحروف</span><strong data-en="On">مفعّل</strong></button><button id="tv-hints" class="setting-button" aria-pressed="false"><span data-en="English sound hints">النطق بحروف إنجليزية</span><strong data-en="Off">معطّل</strong></button><p class="small-note" data-en="Sound hints appear with the picture. Vowel marks keep their letter’s colour.">تظهر طريقة النطق مع الصورة. تأخذ كل حركة لون حرفها.</p><button id="tv-listen" class="button secondary" data-en="Try the Arabic device voice">جرّب صوت الجهاز بالعربية</button><p id="tv-voice-note" class="small-note" data-en="An optional synthetic voice, when this TV has one. Check its pronunciation before teaching from it.">تحقّق من نطق الصوت الآلي قبل استخدامه في التعليم.</p><p class="small-note" data-en="Reading stars stay in this browser. They do not automatically sync with your iPhone.">تُحفَظ نجوم القراءة في هذا المتصفح فقط ولا تنتقل تلقائيًا إلى جهاز آخر.</p><button id="tv-remote-open" class="button secondary" data-en="Check remote buttons">اختبار أزرار التحكّم</button></div>
+        <div class="settings-panel"><h2 data-en="Use your remote">استخدام جهاز التحكّم</h2><dl class="remote-instructions"><dt data-en="Colours or 1–4">الألوان أو الأرقام من 1 إلى 4</dt><dd data-en="Match the coloured numbers on screen.">طابقها مع الأرقام الملوّنة على الشاشة.</dd><dt data-en="Arrow buttons">الأسهم</dt><dd data-en="Move the gold highlight.">حرّك الإطار الذهبي.</dd><dt data-en="OK">موافق</dt><dd data-en="Choose the highlighted button.">اختر الزرّ المحدّد.</dd><dt data-en="Back / Return">رجوع</dt><dd data-en="Go back one screen.">عُد إلى الشاشة السابقة.</dd></dl><p data-en="On a card: &lt;strong&gt;red&lt;/strong&gt; goes back, &lt;strong&gt;green&lt;/strong&gt; goes forward, &lt;strong&gt;yellow&lt;/strong&gt; shows or hides the picture, and &lt;strong&gt;blue&lt;/strong&gt; opens Help me read.">ينقلك <strong>الأحمر</strong> إلى البطاقة السابقة و<strong>الأخضر</strong> إلى التالية. يُظهر <strong>الأصفر</strong> الصورة أو يُخفيها، ويفتح <strong>الأزرق</strong> «ساعدني على القراءة».</p><p class="small-note" data-en="If your TV uses a colour button for its own menu, use the matching number 1–4, or the arrows and OK. Save this page to the TV Browser’s Bookmarks.">إذا فتح زرّ ملوّن قائمة التلفاز، فاستخدم الرقم المقابل أو الأسهم وزرّ الموافقة. يمكنك حفظ الصفحة في المفضّلة.</p><p id="tv-word-summary" class="small-note" data-en="Vowelled vocabulary and personal names for reading practice. Practise Qur’an recitation with a teacher.">كلمات وأسماء مشكولة لتعلّم القراءة. تدرّب على تلاوة القرآن مع معلّم.</p><a id="tv-guide-open" class="button secondary" href="./guide.html" data-en="Reading guide &amp;amp; word sources">دليل القراءة ومصادر الكلمات</a></div></div>
+      <p class="version-note" data-en="Little Ayah TV · Version 1.7.0">آية الصغيرة · الإصدار 1.7.0</p>
     </section>
     <section id="tv-remote" class="tv-view remote-check-view" aria-labelledby="tv-remote-title" hidden>
-      <div class="view-heading"><div><h1 id="tv-remote-title">Check your remote buttons</h1><p>Press red, green, yellow and blue on the TV remote.</p></div><button id="tv-remote-back" class="button secondary">Back to grown-ups</button></div>
+      <div class="view-heading"><div><h1 id="tv-remote-title" data-en="Check your remote buttons">اختبر أزرار جهاز التحكّم</h1><p data-en="Press red, green, yellow and blue on the TV remote.">اضغط على الأزرار الأحمر والأخضر والأصفر والأزرق.</p></div><button id="tv-remote-back" class="button secondary" data-en="Back to grown-ups">العودة إلى إرشادات الأهل</button></div>
       <div class="remote-check-panel">
-        <p>A tick means the coloured button reached this page. Number keys are shown separately.</p>
-        <div class="remote-check-colours" aria-label="Colour buttons received"><span id="tv-remote-red" class="remote-check-red">Red: waiting</span><span id="tv-remote-green" class="remote-check-green">Green: waiting</span><span id="tv-remote-yellow" class="remote-check-yellow">Yellow: waiting</span><span id="tv-remote-blue" class="remote-check-blue">Blue: waiting</span></div>
-        <p id="tv-remote-result" class="remote-check-result" role="status" aria-live="polite">Waiting for a button…</p>
-        <p id="tv-remote-count" class="remote-check-count">0 events received</p>
-        <pre id="tv-remote-events" class="remote-check-events" aria-label="Latest button signals">No button signals yet.</pre>
-        <p class="remote-check-note">If a colour is not recognised, send a photo of this screen after pressing it. If nothing appears, press 1 as a check. This test stays on this screen and sends nothing online.</p>
-        <button id="tv-remote-reset" class="button secondary">Clear test</button>
+        <p data-en="A tick means the coloured button reached this page. Number keys are shown separately.">علامة الصحّ تعني وصول إشارة الزرّ الملوّن. تظهر إشارات الأرقام على حدة.</p>
+        <div class="remote-check-colours" aria-label="إشارات الأزرار الملوّنة" data-label-en="Colour buttons received"><span id="tv-remote-red" class="remote-check-red" data-en="Red: waiting">في انتظار الأحمر</span><span id="tv-remote-green" class="remote-check-green" data-en="Green: waiting">في انتظار الأخضر</span><span id="tv-remote-yellow" class="remote-check-yellow" data-en="Yellow: waiting">في انتظار الأصفر</span><span id="tv-remote-blue" class="remote-check-blue" data-en="Blue: waiting">في انتظار الأزرق</span></div>
+        <p id="tv-remote-result" class="remote-check-result" role="status" aria-live="polite" data-en="Waiting for a button…">في انتظار الضغط على زرّ…</p>
+        <p id="tv-remote-count" class="remote-check-count" data-en="0 events received">عدد الإشارات المستلمة 0</p>
+        <pre dir="ltr" id="tv-remote-events" class="remote-check-events" aria-label="آخر إشارات الأزرار" data-label-en="Latest button signals" data-en="No button signals yet.">لم تصل أي إشارة بعد.</pre>
+        <p class="remote-check-note" data-en="If a colour is not recognised, send a photo of this screen after pressing it. If nothing appears, press 1 as a check. This test stays on this screen and sends nothing online.">إذا لم يتعرّف المتصفّح على لون الزرّ، التقط صورة للشاشة بعد الضغط عليه. إذا لم يظهر شيء، جرّب الرقم 1. لا يُرسِل الاختبار أيّ بيانات عبر الإنترنت.</p>
+        <button id="tv-remote-reset" class="button secondary" data-en="Clear test">مسح النتائج</button>
       </div>
     </section>
   </main>
-  <footer class="tv-footer"><span><b>Arrows</b> to move <span class="footer-divider">·</span> <b>OK</b> to choose <span class="footer-divider">·</span> <b>Back</b> to return</span><span><b>Colour buttons</b> or <b>1–4</b> <span class="footer-divider">·</span> v1.6.1</span></footer>
+  <footer class="tv-footer"><span data-en="&lt;b&gt;Arrows&lt;/b&gt; to move &lt;span class=&quot;footer-divider&quot;&gt;·&lt;/span&gt; &lt;b&gt;OK&lt;/b&gt; to choose &lt;span class=&quot;footer-divider&quot;&gt;·&lt;/span&gt; &lt;b&gt;Back&lt;/b&gt; to return"><b>الأسهم</b> للتنقّل <span class="footer-divider">·</span> <b>موافق</b> للاختيار <span class="footer-divider">·</span> <b>رجوع</b> للعودة</span><span data-en="&lt;b&gt;Colour buttons&lt;/b&gt; or &lt;b&gt;1–4&lt;/b&gt; &lt;span class=&quot;footer-divider&quot;&gt;·&lt;/span&gt; v1.7.0"><b>الأزرار الملوّنة</b> أو الأرقام من <b>1 إلى 4</b> <span class="footer-divider">·</span> 1.7.0</span></footer>
 </div>
 <div id="tv-toast" class="tv-toast" role="status" aria-live="polite" hidden></div>
 <div id="tv-announcement" class="sr-only" role="status" aria-live="polite"></div>
-<noscript><p class="loading-note">JavaScript is needed for the flashcards. Please enable it in the TV Browser.</p></noscript>
+<noscript><p class="loading-note" data-en="JavaScript is needed for the flashcards. Please enable it in the TV Browser.">يرجى تفعيل جافاسكربت في المتصفّح لعرض البطاقات.</p></noscript>
 <script src="./data.js"></script>
-<script src="./remote.js?v=1.6.1"></script>
-<script src="./remote-check.js?v=1.6.1"></script>
-<script src="./app.js?v=1.6.1"></script>
+<script src="./languages.js?v=1.7.0"></script>
+<script src="./remote.js?v=1.7.0"></script>
+<script src="./remote-check.js?v=1.7.0"></script>
+<script src="./app.js?v=1.7.0"></script>
 <script src="./register.js"></script>
 </body>
 </html>

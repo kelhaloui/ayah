@@ -6,9 +6,9 @@ import vm from 'node:vm';
 
 const read = name => readFileSync(new URL('../270/' + name, import.meta.url), 'utf8');
 const markup = read('index.html');
-const scripts = ['data.js', 'remote.js', 'app.js'].map(read);
+const scripts = ['data.js', 'remote.js', 'languages.js', 'app.js'].map(read);
 
-function boot() {
+function boot(language = 'en') {
   const nodes = new Map();
   let doc;
   function element(id, tag = 'div', attrs = {}) {
@@ -82,7 +82,7 @@ function boot() {
     const section = sectionRanges.find(match => match[1] !== id && positions.get(id) > match.index && positions.get(id) < match.index + match[0].length);
     node.parentElement = node.parentNode = section ? nodes.get(section[1]) : root;
   }
-  const saved = {};
+  const saved = language ? { 'little-ayah-interface-v1': language } : {};
   const win = element('window');
   Object.assign(win, { document: doc, location: { href: '' }, getComputedStyle: node => node.style, scrollTo() {}, scrollBy() {} });
   doc.defaultView = win;
@@ -161,4 +161,55 @@ test('settings colours and hints persist, and Back restores the originating scre
   press(403); get('tv-collection-open').click(); get('tv-settings-open').click();
   press(461); assert.equal(get('tv-collection').hidden, false);
   press(403); assert.equal(get('tv-learn').hidden, false);
+});
+
+test('new visits use Arabic and switching the interface keeps progress and both meanings', () => {
+  const { get, press, saved, doc } = boot(null);
+  assert.equal(doc.documentElement.lang, 'ar');
+  assert.equal(doc.documentElement.dir, 'rtl');
+  assert.equal(get('tv-count').textContent, 'البطاقة 1 من 270');
+  assert.equal(get('tv-language').textContent, 'English');
+  press(404); press(405);
+  get('tv-mastery').click();
+  assert.equal(get('tv-english').textContent, 'Moon');
+  assert.equal(get('tv-french').textContent, 'Lune');
+  const previous = saved['little-ayah-v1'];
+  get('tv-language').click();
+  assert.equal(saved['little-ayah-interface-v1'], 'en');
+  assert.equal(doc.documentElement.dir, 'ltr');
+  assert.equal(get('tv-count').textContent, 'CARD 2 OF 270');
+  assert.equal(get('tv-meaning').hidden, false);
+  assert.equal(get('tv-french').textContent, 'Lune');
+  assert.equal(saved['little-ayah-v1'], previous);
+  get('tv-hide-word').click();
+  assert.equal(get('tv-meaning').hidden, true);
+  assert.equal(get('tv-french').textContent, '');
+  press(405); press(406);
+  get('tv-language').click();
+  assert.equal(doc.documentElement.lang, 'ar');
+  assert.equal(get('tv-letter-name').textContent, 'قاف');
+  assert.match(get('tv-joining-note').textContent, /تتّصل/);
+  assert.equal(get('tv-mastery').getAttribute('aria-pressed'), 'true');
+});
+
+test('every illustrated word and name has a French gloss and Arabic teaching notes', () => {
+  const { win } = boot(null);
+  const locale = win.LittleAyahLanguages;
+  const { words } = win.LITTLE_AYAH_TV_DATA;
+  assert.equal(words.length, 270);
+  assert.equal(Object.keys(locale.french).length, words.length);
+  const arabic = /[\u0621-\u064a]/;
+  for (const word of words) {
+    assert.ok(locale.french[word.meaning]?.trim(), word.meaning);
+    assert.match(locale.categories[word.category], arabic);
+    assert.match(locale.reading(word), arabic);
+    assert.match(locale.joining(word), arabic);
+    for (const letter of word.letters) {
+      assert.match(locale.letterName(letter), arabic);
+      assert.match(locale.letterNote(letter), arabic);
+    }
+  }
+  assert.equal(locale.french['He wrote'], 'Il a écrit');
+  assert.equal(locale.french['Light in weight'], 'Léger');
+  assert.equal(locale.french['Between'], 'Entre');
 });

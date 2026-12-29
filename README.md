@@ -1,8 +1,8 @@
 # Little Ayah TV · Arabic Flashcards
 
-[Open the flashcards](https://kelhaloui.github.io/ayah/) · [My apps](https://kelhaloui.github.io/) · [Release notes](CHANGELOG.md)
+[Open the 270 flashcards](https://kelhaloui.github.io/ayah/270/) · [My apps](https://kelhaloui.github.io/) · [Release notes](CHANGELOG.md)
 
-**Version 1.5.0** gives you four shortcuts for all 70 illustrated Arabic words.
+**Version 1.7.0** opens in Arabic. Select English or العربية to change the interface. Reveal a picture to see its English and French labels. The [original 70 cards](https://kelhaloui.github.io/ayah/) are still available separately.
 
 | TV remote | On a card |
 | --- | --- |

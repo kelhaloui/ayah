@@ -1,6 +1,10 @@
 # Little Ayah TV release notes
 
-[Open Arabic Flashcards](https://kelhaloui.github.io/ayah/) · [My apps](https://kelhaloui.github.io/)
+[Open Arabic Flashcards](https://kelhaloui.github.io/ayah/270/) · [My apps](https://kelhaloui.github.io/)
+
+## 1.7.0 · 29 December 2026
+
+The [270-card edition](https://kelhaloui.github.io/ayah/270/) opens in Arabic. The header switch changes the interface and the guide between Arabic and English. Each picture now reveals both the English and French meanings. Existing reading stars and the original 70-card edition are unchanged.
 
 ## 1.5.0 · 13 December 2026
 

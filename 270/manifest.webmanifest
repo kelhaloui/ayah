@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Little Ayah TV",
-  "short_name": "Little Ayah",
-  "description": "Seventy illustrated Arabic reading cards with vowel marks, coloured letters and a remote-friendly word builder.",
+  "name": "آية الصغيرة · بطاقات الكلمات",
+  "short_name": "آية الصغيرة",
+  "description": "٢٧٠ كلمة عربية بالصور والحركات، مع المعاني بالإنجليزية والفرنسية وتدريب على وصل الحروف.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "fullscreen",
@@ -13,7 +13,7 @@
   "orientation": "landscape",
   "background_color": "#f2f7f2",
   "theme_color": "#237b69",
-  "lang": "en",
+  "lang": "ar",
   "icons": [
     {
       "src": "./assets/icon-192.png",
@@ -27,5 +27,6 @@
       "type": "image/png",
       "purpose": "any"
     }
-  ]
+  ],
+  "dir": "rtl"
 }

@@ -50,6 +50,8 @@
     options = options || {};
     var doc = options.document || (typeof document !== 'undefined' ? document : null);
     if (!doc) throw new Error('Remote diagnostics need a document.');
+    var t = options.locale ? options.locale.t : function (ar, en) { return en; };
+    var arabic = options.locale ? options.locale.colours : [];
     var count = 0;
     var entries = [];
     var destroyed = false;
@@ -63,13 +65,13 @@
       var i, element;
       count = 0;
       entries = [];
-      setText('tv-remote-result', 'Press each coloured remote button once. Keep this screen open while testing.');
-      setText('tv-remote-events', 'Waiting for a button press…');
-      setText('tv-remote-count', '0 key events received');
+      setText('tv-remote-result', t('اضغط على كلّ زرّ ملوّن مرّة واحدة وأبقِ الشاشة مفتوحة أثناء الاختبار.', 'Press each coloured remote button once. Keep this screen open while testing.'));
+      setText('tv-remote-events', t('في انتظار الضغط على زرّ…', 'Waiting for a button press…'));
+      setText('tv-remote-count', t('عدد الإشارات المستلمة 0', '0 key events received'));
       for (i = 0; i < colours.length; i++) {
         element = doc.getElementById('tv-remote-' + colours[i]);
         if (element) {
-          element.textContent = labels[i] + ': waiting';
+          element.textContent = t('في انتظار ' + arabic[i], labels[i] + ': waiting');
           element.setAttribute('data-received', 'false');
         }
       }
@@ -93,21 +95,21 @@
       );
       if (entries.length > 5) entries.length = 5;
       setText('tv-remote-events', entries.join('\n\n'));
-      setText('tv-remote-count', count + (count === 1 ? ' key event received' : ' key events received'));
+      setText('tv-remote-count', t('عدد الإشارات المستلمة ' + count, count + (count === 1 ? ' key event received' : ' key events received')));
       index = colours.indexOf(action);
       if (index >= 0 && !numberFallback(event)) {
         element = doc.getElementById('tv-remote-' + colours[index]);
         if (element) {
-          element.textContent = labels[index] + ': received';
+          element.textContent = t('وصل ' + arabic[index], labels[index] + ': received');
           element.setAttribute('data-received', 'true');
         }
-        message = labels[index] + ' colour-button signal received (' + event.type + ').';
+        message = t('وصلت إشارة الزرّ ' + arabic[index] + ' (' + event.type + ').', labels[index] + ' colour-button signal received (' + event.type + ').');
       } else if (index >= 0) {
-        message = 'Number shortcut received. Now press a coloured button to check its own signal.';
+        message = t('وصلت إشارة زرّ رقمي. اضغط الآن على زرّ ملوّن للتحقّق من إشارته.', 'Number shortcut received. Now press a coloured button to check its own signal.');
       } else if (action) {
-        message = 'Navigation button received. Press a coloured button to check its signal.';
+        message = t('وصلت إشارة زرّ تنقّل. اضغط الآن على زرّ ملوّن للتحقّق من إشارته.', 'Navigation button received. Press a coloured button to check its signal.');
       } else {
-        message = 'A button signal arrived, but its colour was not recognised. The details below show what the TV sent.';
+        message = t('وصلت إشارة زرّ وتعذّر تحديد لونه. تظهر تفاصيل الإشارة أدناه.', 'A button signal arrived, but its colour was not recognised. The details below show what the TV sent.');
       }
       setText('tv-remote-result', message);
       /* Observation only: never preventDefault, stop propagation or activate a control. */
