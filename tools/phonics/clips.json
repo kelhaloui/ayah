@@ -1,0 +1,1266 @@
+[
+ {
+  "key": "شَ",
+  "src": "embedded"
+ },
+ {
+  "key": "شِين",
+  "src": "embedded"
+ },
+ {
+  "key": "فَتْحَة",
+  "src": "mark"
+ },
+ {
+  "key": "شَمْ",
+  "src": "sound"
+ },
+ {
+  "key": "مِيم",
+  "src": "embedded"
+ },
+ {
+  "key": "سُكُون",
+  "src": "mark"
+ },
+ {
+  "key": "سُنْ",
+  "src": "edge",
+  "srcId": "0894"
+ },
+ {
+  "key": "سِين",
+  "src": "embedded"
+ },
+ {
+  "key": "تَنْوِينُ الضَّمّ",
+  "src": "mark"
+ },
+ {
+  "key": "قَ",
+  "src": "embedded"
+ },
+ {
+  "key": "قَاف",
+  "src": "embedded"
+ },
+ {
+  "key": "مَ",
+  "src": "embedded"
+ },
+ {
+  "key": "رُنْ",
+  "src": "edge",
+  "srcId": "0884"
+ },
+ {
+  "key": "رَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "مَا",
+  "src": "embedded"
+ },
+ {
+  "key": "أَلِف",
+  "src": "embedded"
+ },
+ {
+  "key": "مَدٌّ بِالْأَلِف",
+  "src": "mark"
+ },
+ {
+  "key": "ءُنْ",
+  "src": "edge",
+  "srcId": "0983"
+ },
+ {
+  "key": "هَمْزَة",
+  "src": "embedded"
+ },
+ {
+  "key": "بَ",
+  "src": "embedded"
+ },
+ {
+  "key": "بَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "بَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "يَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "تُنْ",
+  "src": "edge",
+  "srcId": "0846"
+ },
+ {
+  "key": "تَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "كِ",
+  "src": "embedded"
+ },
+ {
+  "key": "كَاف",
+  "src": "embedded"
+ },
+ {
+  "key": "كَسْرَة",
+  "src": "mark"
+ },
+ {
+  "key": "تَ",
+  "src": "embedded"
+ },
+ {
+  "key": "تَا",
+  "src": "embedded"
+ },
+ {
+  "key": "بُنْ",
+  "src": "edge",
+  "srcId": "0841"
+ },
+ {
+  "key": "أَ",
+  "src": "embedded"
+ },
+ {
+  "key": "هَمْزَة فَوْقَ الْأَلِف",
+  "src": "name"
+ },
+ {
+  "key": "أَرْ",
+  "src": "edge",
+  "srcId": "0485"
+ },
+ {
+  "key": "ضُنْ",
+  "src": "edge",
+  "srcId": "0910"
+ },
+ {
+  "key": "ضَاد",
+  "src": "embedded"
+ },
+ {
+  "key": "سَ",
+  "src": "embedded"
+ },
+ {
+  "key": "يَ",
+  "src": "embedded"
+ },
+ {
+  "key": "يَوْ",
+  "src": "sound"
+ },
+ {
+  "key": "وَاو",
+  "src": "embedded"
+ },
+ {
+  "key": "مُنْ",
+  "src": "edge",
+  "srcId": "0956"
+ },
+ {
+  "key": "نَ",
+  "src": "embedded"
+ },
+ {
+  "key": "نُون",
+  "src": "embedded"
+ },
+ {
+  "key": "نَا",
+  "src": "embedded"
+ },
+ {
+  "key": "نُ",
+  "src": "embedded"
+ },
+ {
+  "key": "ضَمَّة",
+  "src": "mark"
+ },
+ {
+  "key": "نُو",
+  "src": "embedded"
+ },
+ {
+  "key": "مَدٌّ بِالْوَاو",
+  "src": "mark"
+ },
+ {
+  "key": "نَجْ",
+  "src": "sound"
+ },
+ {
+  "key": "جِيم",
+  "src": "embedded"
+ },
+ {
+  "key": "جَ",
+  "src": "embedded"
+ },
+ {
+  "key": "لُنْ",
+  "src": "edge",
+  "srcId": "0951"
+ },
+ {
+  "key": "لَام",
+  "src": "embedded"
+ },
+ {
+  "key": "بَحْ",
+  "src": "sound"
+ },
+ {
+  "key": "حَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "نَهْ",
+  "src": "sound"
+ },
+ {
+  "key": "هَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "رَ",
+  "src": "embedded"
+ },
+ {
+  "key": "تَاء مَرْبُوطَة",
+  "src": "name"
+ },
+ {
+  "key": "جَنَّ",
+  "src": "sound"
+ },
+ {
+  "key": "شَدَّة وَفَتْحَة",
+  "src": "mark"
+ },
+ {
+  "key": "بَا",
+  "src": "embedded"
+ },
+ {
+  "key": "طَ",
+  "src": "embedded"
+ },
+ {
+  "key": "طَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "طَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "حَ",
+  "src": "embedded"
+ },
+ {
+  "key": "حَا",
+  "src": "embedded"
+ },
+ {
+  "key": "فِ",
+  "src": "embedded"
+ },
+ {
+  "key": "فَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "فِي",
+  "src": "embedded"
+ },
+ {
+  "key": "مَدٌّ بِالْيَاء",
+  "src": "mark"
+ },
+ {
+  "key": "كَ",
+  "src": "embedded"
+ },
+ {
+  "key": "كَلْ",
+  "src": "sound"
+ },
+ {
+  "key": "حِ",
+  "src": "embedded"
+ },
+ {
+  "key": "حُ",
+  "src": "embedded"
+ },
+ {
+  "key": "حُو",
+  "src": "embedded"
+ },
+ {
+  "key": "نَحْ",
+  "src": "sound"
+ },
+ {
+  "key": "نَمْ",
+  "src": "edge",
+  "srcId": "0989"
+ },
+ {
+  "key": "لَ",
+  "src": "embedded"
+ },
+ {
+  "key": "عَ",
+  "src": "embedded"
+ },
+ {
+  "key": "عَيْن",
+  "src": "embedded"
+ },
+ {
+  "key": "عَنْ",
+  "src": "edge",
+  "srcId": "0922"
+ },
+ {
+  "key": "بُ",
+  "src": "embedded"
+ },
+ {
+  "key": "بُو",
+  "src": "embedded"
+ },
+ {
+  "key": "ذُ",
+  "src": "embedded"
+ },
+ {
+  "key": "ذَال",
+  "src": "embedded"
+ },
+ {
+  "key": "خُ",
+  "src": "embedded"
+ },
+ {
+  "key": "خَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "خُبْ",
+  "src": "sound"
+ },
+ {
+  "key": "زُنْ",
+  "src": "edge",
+  "srcId": "0889"
+ },
+ {
+  "key": "زَاي",
+  "src": "embedded"
+ },
+ {
+  "key": "نُنْ",
+  "src": "edge",
+  "srcId": "0961"
+ },
+ {
+  "key": "عِ",
+  "src": "embedded"
+ },
+ {
+  "key": "تِ",
+  "src": "embedded"
+ },
+ {
+  "key": "تِي",
+  "src": "embedded"
+ },
+ {
+  "key": "زَ",
+  "src": "embedded"
+ },
+ {
+  "key": "زَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "تُ",
+  "src": "embedded"
+ },
+ {
+  "key": "تُو",
+  "src": "embedded"
+ },
+ {
+  "key": "رُ",
+  "src": "embedded"
+ },
+ {
+  "key": "رُمَّ",
+  "src": "sound"
+ },
+ {
+  "key": "رُمَّا",
+  "src": "sound"
+ },
+ {
+  "key": "دَ",
+  "src": "embedded"
+ },
+ {
+  "key": "دَال",
+  "src": "embedded"
+ },
+ {
+  "key": "صَ",
+  "src": "embedded"
+ },
+ {
+  "key": "صَاد",
+  "src": "embedded"
+ },
+ {
+  "key": "حَبٌّ",
+  "src": "edge",
+  "srcId": "0562"
+ },
+ {
+  "key": "شَدَّة وَتَنْوِينُ الضَّمّ",
+  "src": "mark"
+ },
+ {
+  "key": "قِ",
+  "src": "embedded"
+ },
+ {
+  "key": "قِثَّ",
+  "src": "sound"
+ },
+ {
+  "key": "ثَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "قِثَّا",
+  "src": "sound"
+ },
+ {
+  "key": "مِ",
+  "src": "embedded"
+ },
+ {
+  "key": "مِي",
+  "src": "embedded"
+ },
+ {
+  "key": "صُنْ",
+  "src": "edge",
+  "srcId": "0904"
+ },
+ {
+  "key": "مِصْ",
+  "src": "sound"
+ },
+ {
+  "key": "حُنْ",
+  "src": "edge",
+  "srcId": "0863"
+ },
+ {
+  "key": "كَأْ",
+  "src": "sound"
+ },
+ {
+  "key": "إِ",
+  "src": "embedded"
+ },
+ {
+  "key": "هَمْزَة تَحْتَ الْأَلِف",
+  "src": "name"
+ },
+ {
+  "key": "إِبْ",
+  "src": "edge",
+  "srcId": "0460"
+ },
+ {
+  "key": "رِ",
+  "src": "embedded"
+ },
+ {
+  "key": "رِي",
+  "src": "embedded"
+ },
+ {
+  "key": "قُنْ",
+  "src": "edge",
+  "srcId": "0941"
+ },
+ {
+  "key": "حَبْ",
+  "src": "sound"
+ },
+ {
+  "key": "زَا",
+  "src": "embedded"
+ },
+ {
+  "key": "لُ",
+  "src": "embedded"
+ },
+ {
+  "key": "لُؤْ",
+  "src": "sound"
+ },
+ {
+  "key": "هَمْزَة عَلَى وَاو",
+  "src": "name"
+ },
+ {
+  "key": "لَوْ",
+  "src": "sound"
+ },
+ {
+  "key": "نَخْ",
+  "src": "sound"
+ },
+ {
+  "key": "وَ",
+  "src": "embedded"
+ },
+ {
+  "key": "لَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "بَرْ",
+  "src": "sound"
+ },
+ {
+  "key": "رَعْ",
+  "src": "sound"
+ },
+ {
+  "key": "دُنْ",
+  "src": "edge",
+  "srcId": "0873"
+ },
+ {
+  "key": "بِ",
+  "src": "embedded"
+ },
+ {
+  "key": "بِي",
+  "src": "embedded"
+ },
+ {
+  "key": "عَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "أُ",
+  "src": "embedded"
+ },
+ {
+  "key": "رَأْ",
+  "src": "sound"
+ },
+ {
+  "key": "قَلْ",
+  "src": "sound"
+ },
+ {
+  "key": "عَبْ",
+  "src": "sound"
+ },
+ {
+  "key": "دُ",
+  "src": "embedded"
+ },
+ {
+  "key": "دُلْ",
+  "src": "sound"
+ },
+ {
+  "key": "هَمْزَةُ وَصْلٍ تَسْقُطُ عِنْدَ الْوَصْل",
+  "src": "mark"
+ },
+ {
+  "key": "دُو",
+  "src": "embedded"
+ },
+ {
+  "key": "دِ",
+  "src": "embedded"
+ },
+ {
+  "key": "مَرْ",
+  "src": "sound"
+ },
+ {
+  "key": "مُ",
+  "src": "embedded"
+ },
+ {
+  "key": "رَجْ",
+  "src": "sound"
+ },
+ {
+  "key": "وَا",
+  "src": "embedded"
+ },
+ {
+  "key": "أَلِف مَقْصُورَة",
+  "src": "name"
+ },
+ {
+  "key": "مَدٌّ بِالْأَلِفِ الْمَقْصُورَة",
+  "src": "mark"
+ },
+ {
+  "key": "ذِ",
+  "src": "embedded"
+ },
+ {
+  "key": "ذِئْ",
+  "src": "sound"
+ },
+ {
+  "key": "هَمْزَة عَلَى نَبْرَة",
+  "src": "name"
+ },
+ {
+  "key": "غُ",
+  "src": "embedded"
+ },
+ {
+  "key": "غَيْن",
+  "src": "embedded"
+ },
+ {
+  "key": "رَا",
+  "src": "embedded"
+ },
+ {
+  "key": "هُ",
+  "src": "embedded"
+ },
+ {
+  "key": "هُدْ",
+  "src": "sound"
+ },
+ {
+  "key": "عُ",
+  "src": "embedded"
+ },
+ {
+  "key": "عُو",
+  "src": "embedded"
+ },
+ {
+  "key": "ضَ",
+  "src": "embedded"
+ },
+ {
+  "key": "فَ",
+  "src": "embedded"
+ },
+ {
+  "key": "شُنْ",
+  "src": "edge",
+  "srcId": "0899"
+ },
+ {
+  "key": "فَا",
+  "src": "embedded"
+ },
+ {
+  "key": "ثُ",
+  "src": "embedded"
+ },
+ {
+  "key": "ثُعْ",
+  "src": "sound"
+ },
+ {
+  "key": "حَيَّ",
+  "src": "sound"
+ },
+ {
+  "key": "خَ",
+  "src": "embedded"
+ },
+ {
+  "key": "خَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "غَ",
+  "src": "embedded"
+ },
+ {
+  "key": "غَا",
+  "src": "embedded"
+ },
+ {
+  "key": "أَنْ",
+  "src": "edge",
+  "srcId": "0545"
+ },
+ {
+  "key": "عَا",
+  "src": "embedded"
+ },
+ {
+  "key": "مَعْ",
+  "src": "sound"
+ },
+ {
+  "key": "قَسْ",
+  "src": "sound"
+ },
+ {
+  "key": "سَلْ",
+  "src": "sound"
+ },
+ {
+  "key": "خِ",
+  "src": "embedded"
+ },
+ {
+  "key": "خِنْ",
+  "src": "edge",
+  "srcId": "0867"
+ },
+ {
+  "key": "زِ",
+  "src": "embedded"
+ },
+ {
+  "key": "زِي",
+  "src": "embedded"
+ },
+ {
+  "key": "زَرْ",
+  "src": "sound"
+ },
+ {
+  "key": "عُنْ",
+  "src": "edge",
+  "srcId": "0925"
+ },
+ {
+  "key": "سُ",
+  "src": "embedded"
+ },
+ {
+  "key": "وَرْ",
+  "src": "sound"
+ },
+ {
+  "key": "رَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "طِ",
+  "src": "embedded"
+ },
+ {
+  "key": "طِي",
+  "src": "embedded"
+ },
+ {
+  "key": "صَخْ",
+  "src": "sound"
+ },
+ {
+  "key": "شِ",
+  "src": "embedded"
+ },
+ {
+  "key": "هَ",
+  "src": "embedded"
+ },
+ {
+  "key": "هَا",
+  "src": "embedded"
+ },
+ {
+  "key": "مَوْ",
+  "src": "sound"
+ },
+ {
+  "key": "جُنْ",
+  "src": "edge",
+  "srcId": "0858"
+ },
+ {
+  "key": "يَنْ",
+  "src": "edge",
+  "srcId": "0973"
+ },
+ {
+  "key": "دِنْ",
+  "src": "edge",
+  "srcId": "0872"
+ },
+ {
+  "key": "تَنْوِينُ الْكَسْر",
+  "src": "mark"
+ },
+ {
+  "key": "كَهْ",
+  "src": "sound"
+ },
+ {
+  "key": "فُنْ",
+  "src": "edge",
+  "srcId": "0936"
+ },
+ {
+  "key": "أَحْ",
+  "src": "edge",
+  "srcId": "0472"
+ },
+ {
+  "key": "قَا",
+  "src": "embedded"
+ },
+ {
+  "key": "فَجْ",
+  "src": "sound"
+ },
+ {
+  "key": "صُ",
+  "src": "embedded"
+ },
+ {
+  "key": "صُبْ",
+  "src": "sound"
+ },
+ {
+  "key": "شِيٌّ",
+  "src": "sound"
+ },
+ {
+  "key": "شَهْ",
+  "src": "sound"
+ },
+ {
+  "key": "سَا",
+  "src": "embedded"
+ },
+ {
+  "key": "ظِ",
+  "src": "embedded"
+ },
+ {
+  "key": "ظَاء",
+  "src": "embedded"
+ },
+ {
+  "key": "ظِلٌّ",
+  "src": "edge",
+  "srcId": "0096"
+ },
+ {
+  "key": "أَبٌّ",
+  "src": "edge",
+  "srcId": "1042"
+ },
+ {
+  "key": "دِي",
+  "src": "embedded"
+ },
+ {
+  "key": "قِطْ",
+  "src": "sound"
+ },
+ {
+  "key": "ذَ",
+  "src": "embedded"
+ },
+ {
+  "key": "فِضَّ",
+  "src": "sound"
+ },
+ {
+  "key": "زُ",
+  "src": "embedded"
+ },
+ {
+  "key": "جَا",
+  "src": "embedded"
+ },
+ {
+  "key": "وِ",
+  "src": "embedded"
+ },
+ {
+  "key": "ثِ",
+  "src": "embedded"
+ },
+ {
+  "key": "يَا",
+  "src": "embedded"
+ },
+ {
+  "key": "لِ",
+  "src": "embedded"
+ },
+ {
+  "key": "سَقْ",
+  "src": "sound"
+ },
+ {
+  "key": "جِ",
+  "src": "embedded"
+ },
+ {
+  "key": "دَا",
+  "src": "embedded"
+ },
+ {
+  "key": "بِيُّ",
+  "src": "sound"
+ },
+ {
+  "key": "شَدَّة وَضَمَّة",
+  "src": "mark"
+ },
+ {
+  "key": "كُ",
+  "src": "embedded"
+ },
+ {
+  "key": "قُ",
+  "src": "embedded"
+ },
+ {
+  "key": "دَلْ",
+  "src": "sound"
+ },
+ {
+  "key": "وُنْ",
+  "src": "edge",
+  "srcId": "0971"
+ },
+ {
+  "key": "صَنْ",
+  "src": "edge",
+  "srcId": "0901"
+ },
+ {
+  "key": "تَنْوِينُ الْفَتْح",
+  "src": "mark"
+ },
+ {
+  "key": "أَلِفُ تَنْوِينِ الْفَتْحِ لَا تُنْطَقُ عِنْدَ الْوَصْل",
+  "src": "mark"
+ },
+ {
+  "key": "نَعْ",
+  "src": "sound"
+ },
+ {
+  "key": "لَا",
+  "src": "embedded"
+ },
+ {
+  "key": "نِ",
+  "src": "embedded"
+ },
+ {
+  "key": "قَوْ",
+  "src": "sound"
+ },
+ {
+  "key": "طُنْ",
+  "src": "edge",
+  "srcId": "0915"
+ },
+ {
+  "key": "سِ",
+  "src": "embedded"
+ },
+ {
+  "key": "سِلْ",
+  "src": "sound"
+ },
+ {
+  "key": "أَقْ",
+  "src": "edge",
+  "srcId": "0530"
+ },
+ {
+  "key": "قُو",
+  "src": "embedded"
+ },
+ {
+  "key": "لَحْ",
+  "src": "sound"
+ },
+ {
+  "key": "زَنْ",
+  "src": "edge",
+  "srcId": "0886"
+ },
+ {
+  "key": "يَقْ",
+  "src": "sound"
+ },
+ {
+  "key": "شُ",
+  "src": "embedded"
+ },
+ {
+  "key": "صِ",
+  "src": "embedded"
+ },
+ {
+  "key": "قَرْ",
+  "src": "sound"
+ },
+ {
+  "key": "قَصْ",
+  "src": "sound"
+ },
+ {
+  "key": "صُو",
+  "src": "embedded"
+ },
+ {
+  "key": "رَبْ",
+  "src": "sound"
+ },
+ {
+  "key": "سَدٌّ",
+  "src": "edge",
+  "srcId": "0623"
+ },
+ {
+  "key": "حَرْ",
+  "src": "sound"
+ },
+ {
+  "key": "ثُنْ",
+  "src": "edge",
+  "srcId": "0852"
+ },
+ {
+  "key": "شِي",
+  "src": "embedded"
+ },
+ {
+  "key": "طُ",
+  "src": "embedded"
+ },
+ {
+  "key": "طُو",
+  "src": "embedded"
+ },
+ {
+  "key": "سَيْ",
+  "src": "sound"
+ },
+ {
+  "key": "بِئْ",
+  "src": "edge",
+  "srcId": "0560"
+ },
+ {
+  "key": "خَا",
+  "src": "embedded"
+ },
+ {
+  "key": "تَنُّ",
+  "src": "sound"
+ },
+ {
+  "key": "تَنُّو",
+  "src": "sound"
+ },
+ {
+  "key": "جِذْ",
+  "src": "sound"
+ },
+ {
+  "key": "طَلٌّ",
+  "src": "edge",
+  "srcId": "0774"
+ },
+ {
+  "key": "آ",
+  "src": "embedded"
+ },
+ {
+  "key": "أَعْ",
+  "src": "edge",
+  "srcId": "0518"
+ },
+ {
+  "key": "طَا",
+  "src": "embedded"
+ },
+ {
+  "key": "إِشْ",
+  "src": "edge",
+  "srcId": "0498"
+ },
+ {
+  "key": "يَمْ",
+  "src": "sound"
+ },
+ {
+  "key": "ظَ",
+  "src": "embedded"
+ },
+ {
+  "key": "كَتْ",
+  "src": "sound"
+ },
+ {
+  "key": "يَبْ",
+  "src": "sound"
+ },
+ {
+  "key": "كُو",
+  "src": "embedded"
+ },
+ {
+  "key": "عَدَّ",
+  "src": "edge",
+  "srcId": "0621"
+ },
+ {
+  "key": "عَلَّ",
+  "src": "sound"
+ },
+ {
+  "key": "تَجْ",
+  "src": "sound"
+ },
+ {
+  "key": "مَسَّ",
+  "src": "edge",
+  "srcId": "0662"
+ },
+ {
+  "key": "بَسَّ",
+  "src": "sound"
+ },
+ {
+  "key": "إِسْ",
+  "src": "edge",
+  "srcId": "0494"
+ },
+ {
+  "key": "غِ",
+  "src": "embedded"
+ },
+ {
+  "key": "غِي",
+  "src": "embedded"
+ },
+ {
+  "key": "وِي",
+  "src": "embedded"
+ },
+ {
+  "key": "عِي",
+  "src": "embedded"
+ },
+ {
+  "key": "وِيٌّ",
+  "src": "sound"
+ },
+ {
+  "key": "ثِي",
+  "src": "embedded"
+ },
+ {
+  "key": "لِي",
+  "src": "embedded"
+ },
+ {
+  "key": "أَبْ",
+  "src": "edge",
+  "srcId": "0459"
+ },
+ {
+  "key": "ضُ",
+  "src": "embedded"
+ },
+ {
+  "key": "أَسْ",
+  "src": "edge",
+  "srcId": "0492"
+ },
+ {
+  "key": "أَخْ",
+  "src": "edge",
+  "srcId": "0475"
+ },
+ {
+  "key": "صَفْ",
+  "src": "sound"
+ },
+ {
+  "key": "ثَ",
+  "src": "embedded"
+ },
+ {
+  "key": "قِي",
+  "src": "embedded"
+ },
+ {
+  "key": "إِثْ",
+  "src": "edge",
+  "srcId": "0467"
+ },
+ {
+  "key": "خَمْ",
+  "src": "sound"
+ },
+ {
+  "key": "سِتَّ",
+  "src": "sound"
+ },
+ {
+  "key": "سَبْ",
+  "src": "sound"
+ },
+ {
+  "key": "تِسْ",
+  "src": "sound"
+ },
+ {
+  "key": "هِ",
+  "src": "embedded"
+ },
+ {
+  "key": "فَوْ",
+  "src": "sound"
+ },
+ {
+  "key": "تَحْ",
+  "src": "sound"
+ }
+]
