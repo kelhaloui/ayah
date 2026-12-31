@@ -2,6 +2,12 @@
 
 [Open Arabic Flashcards](https://kelhaloui.github.io/ayah/270/) · [My apps](https://kelhaloui.github.io/)
 
+## 1.9.0 · 31 December 2026
+
+- Added letter sounds, names and mark explanations across 973 positions on 270 cards, including all 247 positions in the original 70-card edition.
+- Enabled OK on each letter, 7 for sound, 8 for name and 9 for explanation. Automatic builds wait for each syllable, then read the word. Back, pause and changes of card cancel pending audio.
+- Added 304 shared clips for short vowels, tanween, closed syllables, doubled letters, long vowels and special spellings. Re-cut all 270 words to preserve final short vowels and tanween. Saved reading preferences are unchanged.
+
 ## 1.8.0 · 31 December 2026
 
 Both the 270-card and 70-card editions now read visible Arabic words aloud with prerecorded Hamed MP3s. Press **5** to replay a word and **6** to turn automatic reading on or off. It stays quiet during hidden-word practice and reads the complete word after the letters join. The same setting applies to both editions. The original remote controls, stars and saved card positions are preserved.

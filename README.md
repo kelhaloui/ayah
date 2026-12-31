@@ -2,7 +2,7 @@
 
 [Open the 270 flashcards](https://kelhaloui.github.io/ayah/270/) · [My apps](https://kelhaloui.github.io/) · [Release notes](CHANGELOG.md)
 
-**Version 1.8.0** opens in Arabic. Select English or العربية to change the interface. Reveal a picture to see its English and French labels. The [original 70 cards](https://kelhaloui.github.io/ayah/) are still available separately.
+**Version 1.9.0** opens in Arabic. Select English or العربية to change the interface. Reveal a picture to see its English and French labels. The [original 70 cards](https://kelhaloui.github.io/ayah/) are still available separately.
 
 | TV remote | On a card |
 | --- | --- |
@@ -12,8 +12,11 @@
 | 🔵 Blue or 4 | Explore the letters with **Help me read** |
 | 5 or Listen | Hear the visible Arabic word again |
 | 6 or the speaker button | Switch automatic reading on or off |
+| 7 in Help me read | Hear the selected sound |
+| 8 in Help me read | Hear the letter name |
+| 9 in Help me read | Hear the name, mark and sound in order |
 
-Both editions play short Arabic MP3s recorded with the Hamed voice from Edge TTS. The first card may need a press of **Listen** or a card change before the browser allows sound. A hidden word stays silent until revealed. In **Help me read**, build the whole word to hear it. The automatic reading preference is shared by both editions in this browser.
+Both editions share 270 words voiced by Hamed using Edge TTS, plus 304 recordings of letters, vowel marks and sounds, including the teaching clips used in I Read Arabic. The first card may need a press of **Listen** or a card change before the browser allows sound. A hidden word stays silent until revealed. In **Help me read**, press OK on a letter to hear it even with automatic speech off. With automatic speech on, adding a tile plays its sound. The completed word follows the last tile. For example, مْ in شَمْسٌ plays شَمْ so the child hears where the sound stops. The automatic reading preference is shared by both editions in this browser.
 
 Use an internet connection for the recordings. No device voice is needed and the app sends no text to a speech service while you practise. These synthetic recordings are vocabulary examples. Check pronunciation with a teacher, especially for recitation.
 

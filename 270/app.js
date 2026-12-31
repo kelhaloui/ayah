@@ -118,7 +118,7 @@ function categoriesForWords(items, configured) {
   }
 
   // Each recorded example is a complete local MP3, including its vowel ending.
-  var activeAudio = null, autoKey = 'little-ayah-autospeech-v1', automatic = true;
+  var autoKey = 'little-ayah-autospeech-v1', automatic = true;
   try { automatic = localStorage.getItem(autoKey) !== 'off'; } catch (ignore) {}
   function canRead() {
     return wordVisible && !document.hidden && (view === 'learn' ||
@@ -130,7 +130,7 @@ function categoriesForWords(items, configured) {
     toggle.setAttribute('aria-pressed', String(automatic));
     toggle.querySelector('strong').textContent = suffix;
     text('tv-auto-label', t('النطق التلقائي', 'Read aloud automatically'));
-    text('tv-voice-note', t('اضغط 5 لسماع الكلمة، و6 لتغيير النطق التلقائي. صوت حامد الآلي من Edge TTS للتدرّب على المفردات. راجع النطق مع معلّم.', 'Press 5 to listen and 6 to toggle automatic speech. Hamed’s Edge TTS recordings are for vocabulary practice. Check pronunciation with a teacher.'));
+    text('tv-voice-note', t('5 لِلْكَلِمَةِ، 6 لِلنُّطْقِ التِّلْقَائِيِّ. فِي تَكْوِينِ الْكَلِمَةِ اضْغَطْ 7 لِلصَّوْتِ، 8 لِاسْمِ الْحَرْفِ، 9 لِلشَّرْحِ.', '5 reads the word and 6 changes automatic reading. In Help me read, use 7 for the sound, 8 for the letter name and 9 for an explanation.'));
     var names = ['tv-say','tv-say-built'];
     for (var i = 0; i < names.length; i++) {
       var button = byId(names[i]);
@@ -143,54 +143,146 @@ function categoriesForWords(items, configured) {
       mute.setAttribute('aria-pressed', String(automatic));
     }
     show('tv-say-group', wordVisible);
-    show('tv-say-built-group', builtCount === current().letters.length);
+    show('tv-say-built', builtCount === current().letters.length);
   }
+  // One live utterance. Stop the current tile, any network retry and queued
+  // syllables together so a late event cannot speak over a different card.
+  var utterance = null, context = null, queueTimer = null;
   function stopSpeech() {
-    if (!activeAudio) return;
-    var previous = activeAudio;
-    activeAudio = null;
-    previous.onerror = previous.onended = null;
-    previous.pause();
-    previous.removeAttribute('src');
-    previous.load();
-    byId('tv-say').classList.remove('reading');
-    byId('tv-say-built').classList.remove('reading');
+    clearTimeout(queueTimer); queueTimer = null;
+    if (!utterance) return;
+    var old = utterance; utterance = null;
+    old.button.classList.remove('reading');
+    if (old.cancel) old.cancel();
+  }
+  function playRecordings(paths, button, manual, done) {
+    stopSpeech();
+    var job = utterance = { button:button }, at = 0;
+    button.classList.add('reading');
+    function finish(failed) {
+      if (job !== utterance) return;
+      stopSpeech();
+      if (failed && manual) toast(t('تَعَذَّرَ تَشْغِيلُ الصَّوْتِ. تَحَقَّقْ مِنَ الِاتِّصَالِ وَحَاوِلْ مُجَدَّدًا.', 'Could not play the clip. Check your connection and try again.'));
+      if (done) done();
+    }
+    function next() {
+      if (job !== utterance) return;
+      if (document.hidden) { stopBuild(); stopSpeech(); return; }
+      var path = paths[at++], clip, request, source, watch, retrying = false, complete = false;
+      function cancelled() { return job !== utterance || complete; }
+      function clean() {
+        clearTimeout(watch);
+        if (clip) {
+          clip.onended = clip.onerror = clip.onplaying = null;
+          try { clip.pause(); clip.removeAttribute('src'); clip.load(); } catch (ignore) {}
+          clip = null;
+        }
+        if (request) { request.onload = request.onerror = request.ontimeout = null; request.abort(); request = null; }
+        if (source) { source.onended = null; try { source.stop(); source.disconnect(); } catch (ignore2) {} source = null; }
+      }
+      job.cancel = clean;
+      function end() {
+        if (cancelled()) return;
+        complete = true; clean();
+        if (at === paths.length) finish(false);
+        else queueTimer = setTimeout(next, 170);
+      }
+      function fail() { if (!cancelled()) finish(true); }
+      // Some TV browsers reject an MP3 media element or never fire 'ended'.
+      function retry() {
+        if (cancelled() || retrying) return;
+        retrying = true; clean();
+        var AC = window.AudioContext || window.webkitAudioContext;
+        if (!AC || !window.XMLHttpRequest) { fail(); return; }
+        try {
+          if (!context) context = new AC();
+          if (context.state === 'suspended') {
+            var resume = context.resume();
+            if (resume && resume.catch) resume.catch(fail);
+          }
+          watch = setTimeout(fail, 7000);
+          request = new XMLHttpRequest();
+          request.open('GET', path, true); request.responseType = 'arraybuffer';
+          request.onerror = request.ontimeout = fail;
+          request.onload = function () {
+            if (cancelled()) return;
+            var bytes = request.response;
+            if (request.status >= 400 || !bytes || !bytes.byteLength) { fail(); return; }
+            request = null;
+            try {
+              context.decodeAudioData(bytes, function (decoded) {
+                if (cancelled()) return;
+                try {
+                  source = context.createBufferSource(); source.buffer = decoded;
+                  source.connect(context.destination); source.onended = end;
+                  clearTimeout(watch); watch = setTimeout(fail, 1750 + decoded.duration * 1000);
+                  source.start(0);
+                } catch (err) { fail(); }
+              }, fail);
+            } catch (error) { fail(); }
+          };
+          request.send();
+        } catch (error) { fail(); }
+      }
+      if (!path) { fail(); return; }
+      try {
+        clip = new Audio();
+        clip.onended = end; clip.onerror = retry;
+        clip.onplaying = function () {
+          if (cancelled() || retrying) return;
+          clearTimeout(watch); watch = setTimeout(retry, (isFinite(clip.duration) ? clip.duration * 1000 : 7000) + 2000);
+        };
+        watch = setTimeout(retry, 3500);
+        clip.src = path;
+        var start = clip.play();
+        if (start && start.catch) start.catch(retry);
+      } catch (e) { retry(); }
+    }
+    next();
   }
   function listen(manual) {
     if (!canRead() || (!manual && !automatic)) return;
-    stopSpeech();
-    var clip = activeAudio = new Audio();
-    var button = byId(view === 'learn' ? 'tv-say' : 'tv-say-built');
-    clip.onended = function () { if (clip === activeAudio) stopSpeech(); };
-    function fail() {
-      if (clip !== activeAudio) return;
-      stopSpeech();
-      if (manual) toast(t('تعذّر تشغيل الصوت. تأكّد من الاتصال ثم اضغط 5.', 'Recording unavailable. Check the connection and press 5 to retry.'));
+    var file = '../words-190/' + ('00' + state.index).slice(-3) + '.mp3';
+    playRecordings([file], byId(view === 'learn' ? 'tv-say' : 'tv-say-built'), manual);
+  }
+  function pronounce(which, manual, done) {
+    if (view !== 'builder' || !wordVisible || document.hidden) return;
+    if (!manual && !automatic) { if (done) done(); return; }
+    var w = current(), i = selectedLetter, bank = window.AyahSounds;
+    if (!bank) { if (done) done(); return; }
+    var keys = which === 'explain' ? ['name', 'mark', 'sound'] : [which];
+    var paths = keys.map(function (key) { return '../' + bank[key](w,i); });
+    playRecordings(paths, byId('tv-phon-' + which), manual, done);
+  }
+  function hearSelection(which) {
+    stopBuild(); pronounce(which, true);
+  }
+  function afterTile() {
+    if (builtCount === current().letters.length && automatic) {
+      queueTimer = setTimeout(function () { listen(false); }, 360);
     }
-    clip.onerror = fail;
-    clip.src = '../words-180/' + ('00' + state.index).slice(-3) + '.mp3';
-    button.classList.add('reading');
-    try {
-      var play = clip.play();
-      if (play && play.catch) play.catch(fail);
-    } catch (error) { fail(); }
   }
   function toggleAutomatic() {
     automatic = !automatic;
     try { localStorage.setItem(autoKey, automatic ? 'on' : 'off'); } catch (ignore) {}
-    stopSpeech(); speechControls();
+    stopBuild(); stopSpeech(); speechControls();
     toast(automatic ? t('النطق التلقائي مفعّل', 'Automatic speech on') : t('النطق التلقائي متوقّف', 'Automatic speech off'));
     if (automatic && view === 'learn') listen(false);
+    if (automatic && view === 'builder') pronounce('sound', false);
   }
-  function replaySpeech() { listen(true); }
+  function replaySpeech() { if (canRead()) { stopBuild(); listen(true); } }
   document.addEventListener('keydown', function (event) {
     if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
     if (view !== 'learn' && view !== 'builder' && view !== 'settings') return;
     var code = event.which || event.keyCode, key = event.key || '';
-    var k = key === '5' || code === 53 || code === 101 ? 5 : key === '6' || code === 54 || code === 102 ? 6 : 0;
-    if (!k || (k === 5 && !canRead())) return;
+    var k = /^[5-9]$/.test(key) ? Number(key) :
+      code >= 53 && code <= 57 ? code - 48 : code >= 101 && code <= 105 ? code - 96 : 0;
+    if (!k || (k === 5 && !canRead()) || (k > 6 && view !== 'builder')) return;
     event.preventDefault(); event.stopPropagation();
-    if (!event.repeat) { if (k === 5) replaySpeech(); else toggleAutomatic(); }
+    if (event.repeat) return;
+    if (k === 5) replaySpeech();
+    else if (k === 6) toggleAutomatic();
+    else hearSelection(['sound','name','explain'][k - 7]);
   }, true);
   function renderCard() {
     var word = current();
@@ -304,6 +396,9 @@ function categoriesForWords(items, configured) {
     text('tv-built-count', builtCount + t(' من ', ' OF ') + total);
     text('tv-add', builtCount === total ? t('ابدأ خطوة خطوة', 'Start step by step') : t('أضف حرفًا', 'Add a letter'));
     text('tv-letter-name', locale.letterName(letter));
+    var sample = window.AyahSounds ? window.AyahSounds.label(word, selectedLetter) : letter.grapheme;
+    text('tv-unit', sample);
+    byId('tv-phon-sound').setAttribute('aria-label', t('صَوْتُ الْحَرْفِ', 'Hear the sound') + ' ' + sample + ' · 7');
     shape('tv-isolated', letter.isolated); shape('tv-contextual', letter.contextual);
     text('tv-context-label', partial ? t('حتى الآن', 'Joined so far') : t('في الكلمة', 'In the word')); text('tv-letter-note', locale.letterNote(letter));
     text('tv-joining-note', locale.joining(word)); text('tv-sound-note', locale.reading(word));
@@ -314,22 +409,27 @@ function categoriesForWords(items, configured) {
     if (!wordVisible) return;
     selectedLetter = 0; builtCount = current().letters.length;
     renderTray(); renderBuilder(); setView('builder', byId('tv-watch'));
+    pronounce('sound', false);
   }
   function watchBuild() {
-    if (buildTimer !== null) { stopBuild(); return; }
+    if (buildTimer !== null) { stopBuild(); stopSpeech(); return; }
     stopSpeech(); builtCount = 0; selectedLetter = 0; renderBuilder(); text('tv-watch', t('توقّف مؤقتًا', 'Pause'));
     function step() {
-      if (view !== 'builder') { stopBuild(); return; }
+      if (view !== 'builder' || document.hidden) { stopBuild(); return; }
       builtCount++; selectedLetter = builtCount - 1; renderBuilder();
-      if (builtCount < current().letters.length) buildTimer = setTimeout(step, 1200);
-      else { stopBuild(); listen(false); }
+      var started = Date.now();
+      pronounce('sound', false, function () {
+        if (builtCount < current().letters.length) {
+          buildTimer = setTimeout(step, Math.max(315, 1200 - (Date.now() - started)));
+        } else { stopBuild(); afterTile(); }
+      });
     }
-    buildTimer = setTimeout(step, 550);
+    buildTimer = setTimeout(step, 450);
   }
   function addLetter() {
     stopSpeech(); stopBuild(); builtCount = builtCount >= current().letters.length ? 1 : builtCount + 1;
     selectedLetter = builtCount - 1; renderBuilder();
-    if (builtCount === current().letters.length) listen(false);
+    pronounce('sound', false, afterTile);
   }
   function renderSettings() {
     var names = 0;
@@ -412,8 +512,11 @@ function categoriesForWords(items, configured) {
     if (!button) return;
     stopBuild(); selectedLetter = Number(button.getAttribute('data-letter-tile'));
     if (selectedLetter >= builtCount) builtCount = current().letters.length;
-    renderBuilder(); refresh(button);
+    renderBuilder(); refresh(button); hearSelection('sound');
   }, false);
+  ['sound','name','explain'].forEach(function (which) {
+    click('tv-phon-' + which, function () { hearSelection(which); });
+  });
   click('tv-watch', watchBuild); click('tv-add', addLetter);
   click('tv-restart', function () { stopSpeech(); stopBuild(); builtCount = 0; selectedLetter = 0; renderBuilder(); });
   click('tv-colors', function () { state.colors = !state.colors; colors(); save(); renderSettings(); });

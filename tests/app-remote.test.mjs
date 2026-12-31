@@ -6,7 +6,7 @@ import vm from 'node:vm';
 
 const read = name => readFileSync(new URL('../270/' + name, import.meta.url), 'utf8');
 const markup = read('index.html');
-const scripts = ['data.js', 'remote.js', 'languages.js', 'app.js'].map(read);
+const scripts = ['data.js', '../phonics-190.js', 'remote.js', 'languages.js', 'app.js'].map(read);
 
 function boot(language = 'en') {
   const nodes = new Map();
@@ -36,6 +36,7 @@ function boot(language = 'en') {
         return all.filter(item => item !== this && this.contains(item) && matches(item, selector));
       },
       querySelector(selector) {
+        if (selector === 'span') return this.span ||= element(id + '-span','span');
         if (selector === 'strong') return this.strong ||= element(id + '-strong', 'strong');
         return this.querySelectorAll(selector)[0] || null;
       },

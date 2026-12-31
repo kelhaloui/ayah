@@ -119,3 +119,21 @@ html[lang=ar] .tile-start{font-size:.65rem}
 .listen-tools b{font-family:AyahSans,Arial,sans-serif;background:#ffffffdd;color:#145542;border-radius:.4rem;font-size:.7rem;min-width:1.18rem;line-height:1.4rem}
 html[lang=ar] .listen-tools button{font-size:.91rem}
 @media(max-width:580px){.listen-tools button{min-width:37px;min-height:37px;padding:5px 8px}.listen-tools b{display:none}.word-panel .panel-top .name-badge{order:3}}
+
+.phon-buttons{display:flex;justify-content:center;flex-wrap:wrap;margin:0 0 .48rem;gap:.31rem}
+.phon-buttons button,html[lang=ar] .phon-buttons button{font-size:.82rem;gap:.28rem;padding:.23rem .44rem;min-height:2.2rem}
+.phon-buttons b{display:inline-block}
+#tv-unit{font-family:AyahNaskh,serif;font-weight:700;font-size:1.26rem;line-height:1.35}
+#tv-phon-sound{background:#166857;color:white;border-color:#166857}
+#tv-phon-sound.reading,.phon-buttons .reading{background:#ffd57c;color:#194a42;border-color:#c99425}
+@media(min-width:850px) and (max-height:790px){
+  #tv-builder .lesson-panel{padding:10px 12px}
+  #tv-builder .sample-letter{height:10.2vh}
+  #tv-builder .lesson-panel p{margin:3px 0 0}
+}
+@media(max-width:550px){.phon-buttons button,html[lang=ar] .phon-buttons button{font-size:.8rem}}
+
+@media(max-width:849px){
+  #tv-builder .builder-panels{display:flex;flex-direction:column}
+  #tv-builder .lesson-panel{order:-1}
+}
