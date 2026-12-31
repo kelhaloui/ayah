@@ -32,7 +32,7 @@ def settings(kind,key):
     return '-8%','+8Hz'
 
 async def speak(lg,kind,key,text):
-    pace,pitch='-18%','+3Hz'
+    pace,pitch='-24%','+3Hz'
     cache=work.parent/'partial'/lg
     cache.mkdir(exist_ok=True,parents=True)
     fn=cache/(kind+'-'+key+'.mp3')
@@ -52,33 +52,23 @@ async def speak(lg,kind,key,text):
             await asyncio.sleep((2**attempt)*2+random.random())
 
 
-def vocalise(s):
-    if s.endswith('ةٌ'):return s[:-2]+'تُنْ.'
-    if s.endswith('ٌ'):return s[:-1]+'ُنْ.'
-    if s=='عَصًا':return 'عَصَنْ.'
-    if s=='وَادٍ':return 'وَادِنْ.'
-    return s+'.'
-async def runner(orders):
-    for i,(word_id,spelling) in orders:
-        file_name=str(i).zfill(3)+'.mp3'
-        path=work/file_name
-        if not path.exists():
-            raw=await speak('ar','word',str(i),vocalise(spelling))
-            path.write_bytes(raw)
-        if i%25==0:print('Rendered',i,word_id)
-        await asyncio.sleep(.28)
+
+tests=["شَمْسٌ","شَجَرَةٌ","عَلِمَ","عَمِلَ","فِي","نَارٌ","قَالَ","قَمَرٌ","أَنْتَ","هِيَ","قَلَمٌ","جَاءَ"]
+def vocal(s):
+    if s.endswith('ةٌ'):return s[:-2]+'تُنْ'
+    if s.endswith('ٌ'):return s[:-1]+'ُنْ'
+    if s.endswith('َ'):return s+'ا'
+    if s=='فِي':return 'فِيْ'
+    return s
+async def test(j):
+    for i,s in enumerate(tests):
+        a=vocal(s)
+        probe=[s+' وَاحِدٌ.',a+' وَاحِدٌ.',s+'، وَاحِدٌ.',a+'.',s+' هَذَا.'][j]
+        raw=await speak('ar','trial',str(j)+'-'+str(i),probe)
+        (work.parent/f'trial{j}-{i}.mp3').write_bytes(raw)
+        await asyncio.sleep(.25)
 async def main():
-    assert len(src)==270
-    todo=list(enumerate(src))
-    await asyncio.gather(*(runner(todo[i::3]) for i in range(3)))
-    verify={}
-    for i,(word_id,spelling) in enumerate(src):
-        f=work/(str(i).zfill(3)+'.mp3')
-        raw=f.read_bytes()
-        assert len(raw)>1500
-        verify[word_id]=[i,len(raw),hashlib.sha256(raw).hexdigest()[:12]]
-    print('Clips',len(verify),'distinct',len(set(x[2] for x in verify.values())))
+    await asyncio.gather(*(test(j) for j in [0,1,2,3,4]))
     import shutil
     if (work.parent/'partial').is_dir():shutil.rmtree(work.parent/'partial')
-    (work.parent/'words.json').write_text(json.dumps(verify))
 asyncio.run(main())
