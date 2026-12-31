@@ -1,0 +1,30 @@
+name: Little Ayah Edge speech
+on:
+  push:
+    branches: ['build/flashcards-edge-180']
+    paths: ['tools/edge/*', '.github/workflows/flashcards-edge-180.yml']
+permissions:
+  contents: write
+jobs:
+  voices:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install speech and MP3 tools
+        run: python -m pip -q install 'edge-tts==7.4.3' 'imageio-ffmpeg==0.6.0' mutagen
+      - name: Render and check speech
+        run: python -u tools/edge/render.py
+      - name: Keep generated audio on the build branch
+        if: success() || failure()
+        run: |
+          if ! test -d tools/edge-output/edge; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tools/edge-output/
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Render and validate Little Ayah Edge MP3s'
+          git push origin HEAD:refs/heads/build/flashcards-edge-180
