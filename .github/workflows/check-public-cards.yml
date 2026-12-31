@@ -1,0 +1,16 @@
+name: Verify public Flashcards 1.8.0
+on:
+  push:
+    branches: ['build/flashcards-edge-180']
+    paths: ['tools/check-site.py']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -u tools/check-site.py
