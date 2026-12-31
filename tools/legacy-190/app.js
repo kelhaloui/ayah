@@ -78,7 +78,7 @@
     toggle.setAttribute('aria-pressed', String(automatic));
     toggle.querySelector('strong').textContent = automatic ? 'On' : 'Off';
     text('tv-auto-label', 'Read aloud automatically');
-    text('tv-voice-note', '5 reads the word. 6 switches automatic reading on or off. In Help me read, press 7 for the letter sound and 8 for its name. Check these recorded examples with a teacher.');
+    text('tv-voice-note', '5 reads the word. 6 switches automatic reading on or off. In Help me read, press 7 for its sound, 8 for the letter name and 9 for the name, mark and sound. Check these recorded examples with a teacher.');
     var names = ['tv-say','tv-say-built'];
     for (var i = 0; i < names.length; i++) {
       var button = byId(names[i]);
@@ -107,12 +107,13 @@
     byId('tv-say-built').classList.remove('reading');
     byId('tv-sound').classList.remove('reading');
     byId('tv-name').classList.remove('reading');
+    byId('tv-mark').classList.remove('reading');
   }
   function playClip(src, buttonId, manual, done) {
     stopSpeech();
     if (!src || !window.Audio) {
       if (manual) toast('Recording unavailable. Go online and reload the cards.');
-      if (done) done();
+      if (done && !manual) done();
       return;
     }
     var clip = activeAudio = new Audio();
@@ -120,7 +121,7 @@
       if (clip !== activeAudio) return;
       stopSpeech();
       if (failed && manual) toast('Recording unavailable. Check the connection and try again.');
-      if (done && !document.hidden) done();
+      if (done && !document.hidden && (!manual || !failed)) done();
     }
     function fail() { finish(true); }
     clip.onended = function () { finish(false); };
@@ -148,6 +149,20 @@
     playClip(path, 'tv-' + kind, manual, done);
   }
   function replaySound() { speakLetter('sound', true); }
+  function replayLesson() {
+    if (view !== 'builder' || !wordVisible || document.hidden) return;
+    stopBuild(); stopSpeech();
+    var sounds = window.AyahSounds, word = current(), idx = selectedLetter;
+    var steps = ['name', 'mark', 'sound'], cursor = 0;
+    function next() {
+      if (view !== 'builder' || !wordVisible || document.hidden ||
+          current() !== word || selectedLetter !== idx || cursor >= steps.length) return;
+      var key = steps[cursor++];
+      var path = sounds && sounds[key] ? sounds[key](word, idx) : '';
+      playClip(path, 'tv-mark', true, next);
+    }
+    next();
+  }
   function replayName() { speakLetter('name', true); }
   function replaySpeech() { listen(true); }
   function toggleAutomatic() {
@@ -163,14 +178,15 @@
     if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
     if (view !== 'learn' && view !== 'builder' && view !== 'settings') return;
     var code = event.which || event.keyCode, key = event.key || '';
-    var k = /^[5-8]$/.test(key) ? Number(key) : code >= 53 && code <= 56 ? code - 48 : code >= 101 && code <= 104 ? code - 96 : 0;
+    var k = /^[5-9]$/.test(key) ? Number(key) : code >= 53 && code <= 57 ? code - 48 : code >= 101 && code <= 105 ? code - 96 : 0;
     if (!k || (k === 5 && !canRead()) || (k >= 7 && view !== 'builder')) return;
     event.preventDefault(); event.stopPropagation();
     if (event.repeat) return;
     if (k === 5) replaySpeech();
     else if (k === 6) toggleAutomatic();
     else if (k === 7) replaySound();
-    else replayName();
+    else if (k === 8) replayName();
+    else replayLesson();
   }, true);
   function renderCard() {
     var word = current();
@@ -274,6 +290,9 @@
     text('tv-built-count', builtCount + ' OF ' + total);
     text('tv-add', builtCount === total ? 'Start step by step' : 'Add a letter');
     text('tv-letter-name', letter.name);
+    var sounds = window.AyahSounds;
+    var unit = sounds && sounds.label ? sounds.label(word, selectedLetter) : '';
+    text('tv-unit', wordVisible ? unit || letter.grapheme : '');
     shape('tv-isolated', letter.isolated); shape('tv-contextual', letter.contextual);
     text('tv-context-label', partial ? 'Joined so far' : 'In the word'); text('tv-letter-note', letter.note);
     text('tv-joining-note', word.joining); text('tv-sound-note', word.reading);
@@ -413,7 +432,7 @@
   click('tv-colors', function () { state.colors = !state.colors; colors(); save(); renderSettings(); });
   click('tv-hints', function () { state.hints = !state.hints; save(); renderSettings(); });
   click('tv-listen', toggleAutomatic);
-  click('tv-sound', replaySound); click('tv-name', replayName);
+  click('tv-sound', replaySound); click('tv-name', replayName); click('tv-mark', replayLesson);
   click('tv-say', replaySpeech); click('tv-say-built', replaySpeech);
   click('tv-say-auto', toggleAutomatic); click('tv-say-built-auto', toggleAutomatic);
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stopBuild(); stopSpeech(); } }, false);
