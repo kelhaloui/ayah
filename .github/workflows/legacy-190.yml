@@ -1,0 +1,31 @@
+name: Legacy flashcard phonics test
+on:
+  push:
+    branches: ['build/ayah-70-sounds-190']
+    paths: ['tools/legacy-190/*', '.github/workflows/legacy-190.yml', 'sw.js']
+permissions:
+  contents: write
+jobs:
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Assemble and test letter audio
+        run: |
+          python3 tools/legacy-190/build.py
+          npm install --no-save --ignore-scripts playwright-core@1.57.0
+          node tools/legacy-190/check.cjs
+      - name: Keep only the tested page on the legacy branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add tools/legacy-190/output/index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Validate and assemble legacy letter controls'
+          gh auth setup-git
+          git push origin HEAD:refs/heads/build/ayah-70-sounds-190
