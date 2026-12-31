@@ -1,4 +1,4 @@
-const version='little-ayah-tv-3c54092d4de06ec2';
+const version='little-ayah-tv-180-audio';
 const base = self.registration.scope;
 const start = new URL('./',base).href;
 const exact = ['./', 'manifest.webmanifest', 'icon-192.png','icon-512.png'].map(p=>new URL(p,base).href);
@@ -9,7 +9,7 @@ self.addEventListener('install', e => e.waitUntil((async()=>{
 })()));
 self.addEventListener('activate', e => e.waitUntil((async()=>{
   for (const key of await caches.keys()) {
-    if (key.startsWith('little-ayah-tv-') && key !== version) await caches.delete(key);
+    if (key.startsWith('little-ayah-tv-') && key.indexOf('little-ayah-tv-app:') !== 0 && key !== version) await caches.delete(key);
   }
   await self.clients.claim();
 })()));

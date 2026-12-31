@@ -14,10 +14,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Install speech and MP3 tools
-        run: python -m pip -q install 'edge-tts==7.4.3' 'imageio-ffmpeg==0.6.0' mutagen
-      - name: Render and check speech
-        run: python -u tools/edge/render.py
+      - name: Assemble and check the site
+        run: |
+          python -u tools/edge/render.py
+          npm install --no-save --ignore-scripts playwright-core@1.57.0
+          node tools/edge/check.cjs
       - name: Keep generated audio on the build branch
         if: success() || failure()
         run: |

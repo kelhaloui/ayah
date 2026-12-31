@@ -1,35 +1,30 @@
 from pathlib import Path
-import hashlib, base64, re, json, subprocess, imageio_ffmpeg
-from array import array
+import hashlib, base64, re, json, subprocess
 out=Path('tools/edge-output')
-edges=out/'edge'
-words=json.loads(Path('tools/edge/text.json').read_text())
-timing=json.loads((out/'timing.json').read_text())
-ff=imageio_ffmpeg.get_ffmpeg_exe()
-def ffmpeg(raw,args):
-    return subprocess.run([ff,'-hide_banner','-v','error']+args,input=raw,stdout=subprocess.PIPE,check=True).stdout
-def decode(raw):
-    return array('h',ffmpeg(raw,['-f','mp3','-i','pipe:0','-f','s16le','-ac','1','pipe:1']))
-def encode(pcm):
-    return ffmpeg(pcm.tobytes(),['-f','s16le','-ar','24000','-ac','1','-i','pipe:0','-c:a','libmp3lame','-b:a','72k','-write_xing','0','-id3v2_version','0','-f','mp3','pipe:1'])
-def extract(i):
-    raw=(out/'partial'/'ar'/f'context-{i}.mp3').read_bytes()
-    bounds=timing[str(i)]
-    assert ' '.join(b[0] for b in bounds[:-1])==words[i][1]
-    assert bounds[-1][0]=='كِتَابٌ'
-    goal=bounds[-1][1]
-    pcm=decode(raw)
-    # Pick the quietest segment in the closure of the next consonant.
-    begin=int((goal-.036)*24000)
-    end=int((goal+.045)*24000)
-    cut=min(range(begin,end,24),key=lambda j:sum(abs(v) for v in pcm[j-90:j+90]))
-    cropped=pcm[:cut]
-    for j in range(1,300):cropped[-j]=int(cropped[-j]*j/300)
-    cropped.extend([0]*2400)
-    clip=encode(cropped)
-    assert 0.2<len(clip)/9000<4 and max(map(abs,decode(clip)))>400
-    (edges/f'{i:03}.mp3').write_bytes(clip)
-for i in range(270):extract(i)
-print('Validated 270 cropped clips')
-
-(out/'hashes.json').write_text(json.dumps({p.name:subprocess.check_output(['git','hash-object',str(p)],text=True).strip() for p in edges.glob('*.mp3')}))
+site=out/'site'
+site.mkdir(exist_ok=True)
+ht=Path("index.html").read_text()
+data=json.loads(Path("tools/edge/parts.json").read_text())
+replacement=Path('tools/edge/app70.js').read_text()
+p=ht.index('/* Classic ES5 entry point');end=ht.index('</script>',p)
+ht=ht[:p]+replacement+ht[end:]
+ht=ht.replace('1.5.0','1.8.0')
+ht=ht.replace('</style>',data['css']+'</style>')
+ht=re.sub(r'(<span id="tv-kind"[^>]*>[^<]*</span>)',lambda m:m.group(0)+data['btn'],ht,count=1)
+ht=ht.replace('<span id="tv-built-count"></span>','<span id="tv-built-count"></span>'+data['builder'])
+ht=re.sub(r'<button id="tv-listen".*?</p>',data['settings'],ht,count=1)
+ht=re.sub(r'<section class="guide-section" tabindex="0"><h2>Optional device voice.*?</section>',data['guideEn'],ht,count=1)
+ht=ht.replace("worker-src 'self';", "media-src 'self'; worker-src 'self';",1)
+for tag,directive in (('style','style-src'),('script','script-src')):
+    blocks=re.findall('<'+tag+'>([\\s\\S]*?)</'+tag+'>',ht)
+    assert len(blocks)==(1 if tag=='style' else 4)
+    digests=' '.join("'sha256-"+base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode()+"'" for x in blocks)
+    ht=re.sub(directive+" [^;\"]+",directive+' '+digests,ht,count=1)
+assert 'id="tv-say-built"' in ht and 'id="tv-say"' in ht and 'id="tv-auto-label"' in ht
+assert 'Optional device voice' not in ht and 'speechSynthesis' not in ht and '1.5.0' not in ht
+(site/'index.html').write_text(ht)
+hashes=json.loads((out/'hashes.json').read_text())
+assert len(hashes)==270
+for name,digest in hashes.items():assert subprocess.check_output(['git','hash-object',str(out/'edge'/name)],text=True).strip()==digest
+(site/'index.hash').write_text(subprocess.check_output(['git','hash-object',str(site/'index.html')],text=True))
+print('Verified MP3 inventory and both sets of speech controls')

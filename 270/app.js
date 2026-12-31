@@ -24,8 +24,7 @@
   var builtCount = 0;
   var buildTimer = null;
   var toastTimer = null;
-  var speechTimer = null;
-  var speechUtterance = null;
+
   var remote = null;
   var remoteCheck = null;
   var storageAvailable = true;
@@ -117,11 +116,82 @@ function categoriesForWords(items, configured) {
     if (state.colors) document.body.classList.remove('no-colors');
     else document.body.classList.add('no-colors');
   }
-  function stopSpeech() {
-    clearTimeout(speechTimer);
-    if (window.speechSynthesis) window.speechSynthesis.cancel();
-    speechUtterance = null;
+
+  // Each recorded example is a complete local MP3, including its vowel ending.
+  var activeAudio = null, autoKey = 'little-ayah-autospeech-v1', automatic = true;
+  try { automatic = localStorage.getItem(autoKey) !== 'off'; } catch (ignore) {}
+  function canRead() {
+    return wordVisible && !document.hidden && (view === 'learn' ||
+      (view === 'builder' && builtCount === current().letters.length));
   }
+  function speechControls() {
+    var suffix = automatic ? t('مفعّل', 'On') : t('متوقّف', 'Off');
+    var toggle = byId('tv-listen');
+    toggle.setAttribute('aria-pressed', String(automatic));
+    toggle.querySelector('strong').textContent = suffix;
+    text('tv-auto-label', t('النطق التلقائي', 'Read aloud automatically'));
+    text('tv-voice-note', t('اضغط 5 لسماع الكلمة، و6 لتغيير النطق التلقائي. صوت حامد الآلي من Edge TTS للتدرّب على المفردات. راجع النطق مع معلّم.', 'Press 5 to listen and 6 to toggle automatic speech. Hamed’s Edge TTS recordings are for vocabulary practice. Check pronunciation with a teacher.'));
+    var names = ['tv-say','tv-say-built'];
+    for (var i = 0; i < names.length; i++) {
+      var button = byId(names[i]);
+      button.querySelector('span').textContent = t('اِسْتَمِعْ', 'Listen');
+      button.setAttribute('aria-label', t('اِسْتَمِعْ إِلَى الْكَلِمَةِ، 5', 'Listen to the word, 5'));
+      var mute = byId(names[i] + '-auto');
+      var change = automatic ? t('إيقاف النطق التلقائي، 6', 'Turn off automatic speech, 6') : t('تشغيل النطق التلقائي، 6', 'Turn on automatic speech, 6');
+      mute.setAttribute('title', change);
+      mute.setAttribute('aria-label', change);
+      mute.setAttribute('aria-pressed', String(automatic));
+    }
+    show('tv-say-group', wordVisible);
+    show('tv-say-built-group', builtCount === current().letters.length);
+  }
+  function stopSpeech() {
+    if (!activeAudio) return;
+    var previous = activeAudio;
+    activeAudio = null;
+    previous.onerror = previous.onended = null;
+    previous.pause();
+    previous.removeAttribute('src');
+    previous.load();
+    byId('tv-say').classList.remove('reading');
+    byId('tv-say-built').classList.remove('reading');
+  }
+  function listen(manual) {
+    if (!canRead() || (!manual && !automatic)) return;
+    stopSpeech();
+    var clip = activeAudio = new Audio();
+    var button = byId(view === 'learn' ? 'tv-say' : 'tv-say-built');
+    clip.onended = function () { if (clip === activeAudio) stopSpeech(); };
+    function fail() {
+      if (clip !== activeAudio) return;
+      stopSpeech();
+      if (manual) toast(t('تعذّر تشغيل الصوت. تأكّد من الاتصال ثم اضغط 5.', 'Recording unavailable. Check the connection and press 5 to retry.'));
+    }
+    clip.onerror = fail;
+    clip.src = '../words-180/' + ('00' + state.index).slice(-3) + '.mp3';
+    button.classList.add('reading');
+    try {
+      var play = clip.play();
+      if (play && play.catch) play.catch(fail);
+    } catch (error) { fail(); }
+  }
+  function toggleAutomatic() {
+    automatic = !automatic;
+    try { localStorage.setItem(autoKey, automatic ? 'on' : 'off'); } catch (ignore) {}
+    stopSpeech(); speechControls();
+    toast(automatic ? t('النطق التلقائي مفعّل', 'Automatic speech on') : t('النطق التلقائي متوقّف', 'Automatic speech off'));
+    if (automatic && view === 'learn') listen(false);
+  }
+  function replaySpeech() { listen(true); }
+  document.addEventListener('keydown', function (event) {
+    if (event.altKey || event.ctrlKey || event.metaKey || event.defaultPrevented) return;
+    if (view !== 'learn' && view !== 'builder' && view !== 'settings') return;
+    var code = event.which || event.keyCode, key = event.key || '';
+    var k = key === '5' || code === 53 || code === 101 ? 5 : key === '6' || code === 54 || code === 102 ? 6 : 0;
+    if (!k || (k === 5 && !canRead())) return;
+    event.preventDefault(); event.stopPropagation();
+    if (!event.repeat) { if (k === 5) replaySpeech(); else toggleAutomatic(); }
+  }, true);
   function renderCard() {
     var word = current();
     colors();
@@ -140,6 +210,7 @@ function categoriesForWords(items, configured) {
     show('tv-hint', wordVisible && pictureVisible && state.hints); text('tv-hint', wordVisible && pictureVisible && state.hints ? word.hint : '');
     text('tv-picture-toggle', wordVisible ? (pictureVisible ? t('أخفِ الصورة', 'Hide picture') : t('أظهر الصورة', 'Show picture')) : t('أظهر الكلمة', 'Show word'));
     byId('tv-picture-toggle').setAttribute('aria-pressed', String(wordVisible && pictureVisible));
+    speechControls();
     show('tv-hide-word', wordVisible); show('tv-builder-open', wordVisible); show('tv-mastery', wordVisible);
     byId('tv-mastery').setAttribute('aria-pressed', String(isKnown(word.id)));
     text('tv-mastery', isKnown(word.id) ? t('حصلت على نجمة!', 'Reading star earned!') : t('أستطيع قراءتها!', 'I can read this word!'));
@@ -176,6 +247,7 @@ function categoriesForWords(items, configured) {
     wordVisible = true; pictureVisible = false; save(); renderCard();
     if (view !== 'learn') setView('learn', byId('tv-picture-toggle'));
     else refresh(keepFocus);
+    listen(false);
   }
   function renderCategories() {
     var html = '';
@@ -221,6 +293,7 @@ function categoriesForWords(items, configured) {
     byId('tv-letters').innerHTML = html;
   }
   function renderBuilder() {
+    speechControls();
     var word = current(), total = word.letters.length;
     var step = builtCount ? word.steps[builtCount - 1] : null;
     var partial = builtCount > 0 && builtCount < total;
@@ -244,24 +317,19 @@ function categoriesForWords(items, configured) {
   }
   function watchBuild() {
     if (buildTimer !== null) { stopBuild(); return; }
-    builtCount = 0; selectedLetter = 0; renderBuilder(); text('tv-watch', t('توقّف مؤقتًا', 'Pause'));
+    stopSpeech(); builtCount = 0; selectedLetter = 0; renderBuilder(); text('tv-watch', t('توقّف مؤقتًا', 'Pause'));
     function step() {
       if (view !== 'builder') { stopBuild(); return; }
       builtCount++; selectedLetter = builtCount - 1; renderBuilder();
       if (builtCount < current().letters.length) buildTimer = setTimeout(step, 1200);
-      else stopBuild();
+      else { stopBuild(); listen(false); }
     }
     buildTimer = setTimeout(step, 550);
   }
   function addLetter() {
-    stopBuild(); builtCount = builtCount >= current().letters.length ? 1 : builtCount + 1;
+    stopSpeech(); stopBuild(); builtCount = builtCount >= current().letters.length ? 1 : builtCount + 1;
     selectedLetter = builtCount - 1; renderBuilder();
-  }
-  function arabicVoice() {
-    if (!window.speechSynthesis || !window.SpeechSynthesisUtterance) return null;
-    var voices = window.speechSynthesis.getVoices();
-    for (var i = 0; i < voices.length; i++) if (/^ar(?:[-_]|$)/i.test(voices[i].lang)) return voices[i];
-    return null;
+    if (builtCount === current().letters.length) listen(false);
   }
   function renderSettings() {
     var names = 0;
@@ -271,16 +339,7 @@ function categoriesForWords(items, configured) {
     text('tv-settings-back', settingsReturnView === 'builder' ? t('العودة إلى الحروف', 'Back to letters') : settingsReturnView === 'collection' ? t('العودة إلى كلماتي', 'Back to my words') : t('العودة إلى بطاقتي', 'Back to my card'));
     byId('tv-colors').setAttribute('aria-pressed', String(state.colors)); byId('tv-colors').querySelector('strong').textContent = state.colors ? t('مفعّل', 'On') : t('معطّل', 'Off');
     byId('tv-hints').setAttribute('aria-pressed', String(state.hints)); byId('tv-hints').querySelector('strong').textContent = state.hints ? t('مفعّل', 'On') : t('معطّل', 'Off');
-    text('tv-voice-note', arabicVoice() ? t('يتوفّر صوت عربي آلي. تحقّق من نطقه قبل استخدامه في التعليم.', 'An Arabic device voice is available. It is a synthetic aid, not a Qur’an reciter. Please check its pronunciation.') : t('لا يتوفّر صوت عربي على الجهاز. يمكنكم القراءة معًا واستخدام البطاقات وتدريب الحروف.', 'No Arabic device voice is available here. You can use every card and the letter builder, and read together.'));
-  }
-  function listen() {
-    var voice = arabicVoice();
-    if (!voice) { toast(t('لا يتوفّر صوت عربي. اقرؤوا معًا أو اختاروا «ساعدني على القراءة».', 'No Arabic voice is available on this TV. Read together, or use Help me read.')); return; }
-    stopSpeech();
-    speechUtterance = new window.SpeechSynthesisUtterance(current().arabic);
-    speechUtterance.voice = voice; speechUtterance.lang = voice.lang; speechUtterance.rate = 0.7;
-    window.speechSynthesis.speak(speechUtterance);
-    speechTimer = setTimeout(stopSpeech, 20000);
+    speechControls();
   }
   function click(id, fn) { byId(id).addEventListener('click', fn, false); }
   /* One mapping drives both the on-screen badges and colour/number keys. */
@@ -317,7 +376,7 @@ function categoriesForWords(items, configured) {
     }
     return null;
   }
-  click('tv-picture-toggle', function () { if (!wordVisible) wordVisible = true; else pictureVisible = !pictureVisible; renderCard(); refresh(byId('tv-picture-toggle')); });
+  click('tv-picture-toggle', function () { var reveal = !wordVisible; if (!wordVisible) wordVisible = true; else pictureVisible = !pictureVisible; renderCard(); refresh(byId('tv-picture-toggle')); if (reveal) listen(false); });
   click('tv-hide-word', function () { stopSpeech(); wordVisible = false; pictureVisible = true; renderCard(); refresh(byId('tv-picture-toggle')); });
   click('tv-previous', function () { goTo((state.index + words.length - 1) % words.length, byId('tv-previous')); });
   click('tv-next', function () { goTo((state.index + 1) % words.length, byId('tv-next')); });
@@ -356,13 +415,14 @@ function categoriesForWords(items, configured) {
     renderBuilder(); refresh(button);
   }, false);
   click('tv-watch', watchBuild); click('tv-add', addLetter);
-  click('tv-restart', function () { stopBuild(); builtCount = 0; selectedLetter = 0; renderBuilder(); });
+  click('tv-restart', function () { stopSpeech(); stopBuild(); builtCount = 0; selectedLetter = 0; renderBuilder(); });
   click('tv-colors', function () { state.colors = !state.colors; colors(); save(); renderSettings(); });
   click('tv-hints', function () { state.hints = !state.hints; save(); renderSettings(); });
-  click('tv-listen', listen);
+  click('tv-listen', toggleAutomatic);
+  click('tv-say', replaySpeech); click('tv-say-built', replaySpeech);
+  click('tv-say-auto', toggleAutomatic); click('tv-say-built-auto', toggleAutomatic);
   document.addEventListener('visibilitychange', function () { if (document.hidden) { stopBuild(); stopSpeech(); } }, false);
   window.addEventListener('pagehide', function () { stopBuild(); stopSpeech(); }, false);
-  if (window.speechSynthesis && window.speechSynthesis.addEventListener) window.speechSynthesis.addEventListener('voiceschanged', function () { if (view === 'settings') renderSettings(); });
   locale.bind(function () {
     // Keep the current position, answer visibility and progress when switching languages.
     clearTimeout(toastTimer); show('tv-toast', false);
@@ -397,4 +457,5 @@ function categoriesForWords(items, configured) {
     }
   });
   refresh(byId('tv-picture-toggle'));
+  listen(false);
 }());
