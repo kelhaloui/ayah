@@ -1,0 +1,30 @@
+name: Check Flashcards 1.9
+on:
+  push:
+    branches: ['build/ayah-phonics-190']
+    paths: ['270/**','tests/**','scripts/**','tools/test-letters.cjs','.github/workflows/ayah-qa.yml']
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh cache revision and hashes
+        run: |
+          node scripts/refresh-270-release.mjs
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add 270/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Record scoped offline cache revision and checked files'
+            git push origin HEAD:refs/heads/build/ayah-phonics-190
+          fi
+      - name: Remote and inventory tests
+        run: node --test tests/*.test.mjs
+      - name: Play audio in Chrome
+        if: success() || failure()
+        run: |
+          npm install --no-save --ignore-scripts playwright-core@1.57.0
+          node tools/test-letters.cjs

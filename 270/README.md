@@ -2,6 +2,12 @@
 
 Version 1.7.0; export revision afd2e78826cb357c.
 
+## Letter audio
+
+Open Help me read with Blue or 4. Select a tile and press OK to hear it. Press 7 for the sound, 8 for the name and 9 to hear the name, mark and sound together. Use 5 for the completed word and 6 to toggle automatic reading. Short vowels are heard alone with their consonant. Sukūn and shadda use a preceding sound, and a long vowel extends the syllable. The speaker button shows the example being played.
+
+When hosting a copy, keep `phonics-190.js`, `sounds-190/` and `words-180/` next to the `270/` folder. Connect to the internet to load recordings.
+
 ## Languages
 
 The cards and reading guide open in Arabic on a first visit. Choose **English** or **العربية** in the header to switch the interface. The browser remembers the choice independently of reading stars. Revealing the picture shows the English and French meanings together. Hiding the Arabic word also hides both meanings until the answer is revealed.
