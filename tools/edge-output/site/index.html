@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data: 'self'; font-src data:; style-src 'sha256-riC83DNeYKVlHPfKAbkl7JgLwwo9IYshp8Q/u04r9Wk='; script-src 'sha256-xrO/XPojmYdMMPFKuoVowPK7vB2Y8FpXTYF2LcT/v4w=' 'sha256-bPau9gtg0P3kN3ryDYp71iuNSKH3AJfX8Msebx/qhxY=' 'sha256-nzO23kL8OBz6/AXZpEGJMHOuCEHaaGPUcHLolUPDKeI=' 'sha256-bsTUtE9ZZOdI8pbjxos6pH3KhaOp+7DfX8D4biPLntc='">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self'; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'; img-src data: 'self'; font-src data:; style-src 'sha256-riC83DNeYKVlHPfKAbkl7JgLwwo9IYshp8Q/u04r9Wk='; script-src 'sha256-xrO/XPojmYdMMPFKuoVowPK7vB2Y8FpXTYF2LcT/v4w=' 'sha256-bPau9gtg0P3kN3ryDYp71iuNSKH3AJfX8Msebx/qhxY=' 'sha256-rTqSLLVma0tS+oNu2beGsL1/QFjWC3ET5i6vdaKHmKc=' 'sha256-bsTUtE9ZZOdI8pbjxos6pH3KhaOp+7DfX8D4biPLntc='">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#237b69">
   <meta name="description" content="Little Ayah for your television. Practise 70 Arabic word cards with your remote control.">
@@ -750,7 +750,7 @@ THE FONT SOFTWARE OR FROM OTHER DEALINGS IN THE FONT SOFTWARE.
     shape('tv-word', wordVisible ? word.arabic : '');
     show('tv-picture', pictureVisible); show('tv-picture-cover', !pictureVisible);
     byId('tv-picture').src = word.image;
-    byId('tv-picture').alt = word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase();
+    byId('tv-picture').alt = !wordVisible ? 'Picture clue' : word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase();
     byId('tv-picture-panel').style.backgroundColor = pictureVisible ? word.theme : '#e6efe5';
     show('tv-meaning', pictureVisible && wordVisible); text('tv-meaning', pictureVisible && wordVisible ? word.meaning : '');
     show('tv-hint', wordVisible && pictureVisible && state.hints); text('tv-hint', wordVisible && pictureVisible && state.hints ? word.hint : '');
