@@ -1,0 +1,43 @@
+name: Check published Arabic flashcards
+on:
+  push:
+    branches: ['build/ayah-phonics-190']
+    paths: ['.github/workflows/flashcards-live.yml','tools/flashcards-live.json']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify both live editions and all MP3 files
+        run: |
+          python -u - <<'PY'
+          import hashlib, time, concurrent.futures as pool, urllib.request, json
+          origin='https://kelhaloui.github.io/'
+          expected=json.load(open('tools/flashcards-live.json'))
+          def test(path):
+              url=origin+('index.html' if path=='../index.html' else 'ayah/'+path)+'?v=1.9.0'
+              try:
+                  with urllib.request.urlopen(url,timeout=18) as res:
+                      data=res.read()
+                      if path.endswith('.mp3') and 'audio/' not in res.headers.get('Content-Type',''):return False
+                  return hashlib.sha1(('blob %d\0'%len(data)).encode()+data).hexdigest()==expected[path]
+              except Exception:
+                  return False
+          def verify(todo):
+              for i in range(18):
+                  with pool.ThreadPoolExecutor(5) as workers:
+                      todo=[p for p,ok in zip(todo,workers.map(test,todo)) if not ok]
+                  if not todo:return
+                  print('Waiting',len(todo),todo[:3]);time.sleep(10)
+              raise RuntimeError(todo[:5])
+          verify(['270/app.js','phonics-190.js','index.html'])
+          verify([path for path in expected if path!='../index.html'])
+          print('Verified both live apps and',sum(k.endswith('.mp3') for k in expected),'MP3s')
+          verify(['../index.html'])
+          print('Verified TV launcher')
+          PY
