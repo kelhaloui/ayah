@@ -31,7 +31,7 @@ const {chromium}=require('playwright-core'), assert=require('node:assert/strict'
  const tap=key=>page.keyboard.press(String(key)),click=id=>page.locator('#'+id).click({timeout:2500}),log=()=>page.evaluate(()=>events.slice()),clear=()=>page.evaluate(()=>{events.length=0});
  const heard=n=>page.waitForFunction(n=>events.length>=n,n,{timeout:12000});
  await page.goto('https://game.test/270/');await page.evaluate(()=>document.fonts.ready);
- await heard(1);assert.deepEqual(await log(),['words-180/000.mp3']);
+ await heard(1);assert.deepEqual(await log(),['words-190/000.mp3']);
  await clear();await tap(4);await heard(1);
  const paths=await page.evaluate(()=>{let w=LITTLE_AYAH_TV_DATA.words[0];return w.letters.map((l,i)=>['name','mark','sound'].map(k=>AyahSounds[k](w,i)))});
  assert.deepEqual(await log(),[paths[0][2]]);
@@ -39,8 +39,8 @@ const {chromium}=require('playwright-core'), assert=require('node:assert/strict'
  await clear();await tile(1);await heard(1);assert.equal(await page.locator('#tv-unit').textContent(),'شَمْ');assert.deepEqual(await log(),[paths[1][2]]);
  await clear();await tap(9);await heard(3);assert.deepEqual(await log(),paths[1]);
  await clear();await tap(8);await heard(1);await tap(7);await heard(2);assert.deepEqual(await log(),[paths[1][0],paths[1][2]]);
- await clear();await tap(3);await heard(4);assert.deepEqual(await log(),[...paths.map(p=>p[2]),'words-180/000.mp3']);
- await clear();await tap(2);await heard(1);await tap(2);await heard(2);await tap(2);await heard(4);assert.deepEqual(await log(),[...paths.map(p=>p[2]),'words-180/000.mp3']);
+ await clear();await tap(3);await heard(4);assert.deepEqual(await log(),[...paths.map(p=>p[2]),'words-190/000.mp3']);
+ await clear();await tap(2);await heard(1);await tap(2);await heard(2);await tap(2);await heard(4);assert.deepEqual(await log(),[...paths.map(p=>p[2]),'words-190/000.mp3']);
  await tap(6);await clear();await tap(3);await page.waitForTimeout(3200);assert.deepEqual(await log(),[]);
  await tile(2);await heard(1);assert.deepEqual(await log(),[paths[2][2]]);
  await clear();await tap(9);await heard(1);await tap(1);await page.waitForTimeout(1800);assert.equal((await log()).length,1);

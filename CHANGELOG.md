@@ -6,7 +6,7 @@
 
 - Added letter sounds, names and mark explanations across 973 positions on 270 cards, including all 247 positions in the original 70-card edition.
 - Enabled OK on each letter, 7 for sound, 8 for name and 9 for explanation. Automatic builds wait for each syllable, then read the word. Back, pause and changes of card cancel pending audio.
-- Added 304 shared clips for short vowels, tanween, closed syllables, doubled letters, long vowels and special spellings. Kept the original 270 full words and the saved reading preferences.
+- Added 304 shared clips for short vowels, tanween, closed syllables, doubled letters, long vowels and special spellings. Re-cut all 270 words to preserve final short vowels and tanween. Saved reading preferences are unchanged.
 
 ## 1.8.0 · 31 December 2026
 

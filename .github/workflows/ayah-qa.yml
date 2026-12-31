@@ -11,12 +11,17 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Retain audible word endings and assemble legacy reader
+        run: |
+          python3 -m pip -q install 'imageio-ffmpeg==0.6.0'
+          python3 tools/word-endings.py
+          python3 tools/legacy-190/build.py
       - name: Refresh cache revision and hashes
         run: |
           node scripts/refresh-270-release.mjs
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add 270/
+          git add 270/ words-190/ tools/legacy-190/output/index.html
           if ! git diff --cached --quiet; then
             git commit -m 'Record scoped offline cache revision and checked files'
             git push origin HEAD:refs/heads/build/ayah-phonics-190
@@ -27,4 +32,7 @@ jobs:
         if: success() || failure()
         run: |
           npm install --no-save --ignore-scripts playwright-core@1.57.0
-          node tools/test-letters.cjs
+          node tools/test-letters.cjs &
+          first=$!
+          node tools/legacy-190/check.cjs
+          wait $first

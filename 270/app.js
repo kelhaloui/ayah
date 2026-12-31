@@ -242,7 +242,7 @@ function categoriesForWords(items, configured) {
   }
   function listen(manual) {
     if (!canRead() || (!manual && !automatic)) return;
-    var file = '../words-180/' + ('00' + state.index).slice(-3) + '.mp3';
+    var file = '../words-190/' + ('00' + state.index).slice(-3) + '.mp3';
     playRecordings([file], byId(view === 'learn' ? 'tv-say' : 'tv-say-built'), manual);
   }
   function pronounce(which, manual, done) {

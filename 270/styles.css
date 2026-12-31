@@ -132,3 +132,8 @@ html[lang=ar] .listen-tools button{font-size:.91rem}
   #tv-builder .lesson-panel p{margin:3px 0 0}
 }
 @media(max-width:550px){.phon-buttons button,html[lang=ar] .phon-buttons button{font-size:.8rem}}
+
+@media(max-width:849px){
+  #tv-builder .builder-panels{display:flex;flex-direction:column}
+  #tv-builder .lesson-panel{order:-1}
+}
