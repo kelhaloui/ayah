@@ -24,7 +24,7 @@ def copy(pair):
     if row['src']=='embedded':out.write_bytes(base64.b64decode(embedded[row['key']]))
     elif row['src']=='edge':out.write_bytes(read('edge/'+row['srcId']+'.mp3'))
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:list(pool.map(copy,enumerate(items)))
-src={f'{i:03}':dict(kind=x['src'],text=x.get('speech',x['key'])+(' أَوَّلًا.' if x['src']=='sound' else '.')) for i,x in enumerate(items) if x['src'] not in ('embedded','edge')}
+src={f'{i:03}':dict(kind=x['src'],redo='speech' in x,slow=x.get('slow'),text=x.get('speech',x['key'])+(' أَوَّلًا.' if x['src']=='sound' else '.')) for i,x in enumerate(items) if x['src'] not in ('embedded','edge')}
 voices={'ar':'ar-SA-HamedNeural','en':'en-GB-SoniaNeural','fr':'fr-FR-DeniseNeural'}
 ff=imageio_ffmpeg.get_ffmpeg_exe()
 def inspect(raw):
@@ -46,12 +46,12 @@ async def render(key,line):
     raw=line['text']
     kind=line['kind']
     out=work/(key+'.mp3')
-    if out.exists():return True
+    if out.exists() and not line.get('redo'):return True
     for attempt in range(4):
         try:
             data=bytearray()
             marks=[]
-            stream=edge_tts.Communicate(raw,'ar-SA-HamedNeural',rate='-20%' if kind=='sound' else '-14%',pitch='+2Hz',boundary='WordBoundary',connect_timeout=14,receive_timeout=25)
+            stream=edge_tts.Communicate(raw,'ar-SA-HamedNeural',rate='-39%' if line['slow'] else '-20%' if kind=='sound' else '-14%',pitch='+2Hz',boundary='WordBoundary',connect_timeout=14,receive_timeout=25)
             async for event in stream.stream():
                 if event['type']=='audio':data+=event['data']
                 else:marks.append(event)
