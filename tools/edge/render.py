@@ -32,19 +32,22 @@ def settings(kind,key):
     return '-8%','+8Hz'
 
 async def speak(lg,kind,key,text):
-    pace,pitch='-24%','+3Hz'
+    pace,pitch='-24%','+2Hz'
     cache=work.parent/'partial'/lg
     cache.mkdir(exist_ok=True,parents=True)
     fn=cache/(kind+'-'+key+'.mp3')
     if key!='stars' and fn.is_file():return fn.read_bytes()
     for attempt in range(4):
         try:
-            audio=bytearray()
-            speech=edge_tts.Communicate(text,voices[lg],rate=pace,pitch=pitch,connect_timeout=12,receive_timeout=24)
+            audio=bytearray(); bounds=[]
+            speech=edge_tts.Communicate(text,voices[lg],rate=pace,pitch=pitch,boundary='WordBoundary',connect_timeout=12,receive_timeout=24)
             async for event in speech.stream():
                 if event['type']=='audio':audio+=event['data']
+                if event['type']=='WordBoundary':bounds.append((event['text'],event['offset']/1e7,event['duration']/1e7))
             blob=await asyncio.to_thread(inspect,bytes(audio))
-            if key!='stars':fn.write_bytes(blob)
+            if key!='stars':
+                fn.write_bytes(blob)
+                fn.with_suffix('.json').write_text(json.dumps(bounds))
             return blob
         except Exception as err:
             print(lg,key,'attempt',attempt+1,type(err).__name__,getattr(err,'status',''),str(err)[:50] if type(err)==ValueError else '')
@@ -53,22 +56,19 @@ async def speak(lg,kind,key,text):
 
 
 
-tests=["شَمْسٌ","شَجَرَةٌ","عَلِمَ","عَمِلَ","فِي","نَارٌ","قَالَ","قَمَرٌ","أَنْتَ","هِيَ","قَلَمٌ","جَاءَ"]
-def vocal(s):
-    if s.endswith('ةٌ'):return s[:-2]+'تُنْ'
-    if s.endswith('ٌ'):return s[:-1]+'ُنْ'
-    if s.endswith('َ'):return s+'ا'
-    if s=='فِي':return 'فِيْ'
-    return s
-async def test(j):
-    for i,s in enumerate(tests):
-        a=vocal(s)
-        probe=[s+' وَاحِدٌ.',a+' وَاحِدٌ.',s+'، وَاحِدٌ.',a+'.',s+' هَذَا.'][j]
-        raw=await speak('ar','trial',str(j)+'-'+str(i),probe)
-        (work.parent/f'trial{j}-{i}.mp3').write_bytes(raw)
-        await asyncio.sleep(.25)
+async def runner(orders):
+    for i,(word_id,spelling) in orders:
+        await speak('ar','context',str(i),spelling+' كِتَابٌ.')
+        if i%25==0:print('Rendered',i,word_id)
+        await asyncio.sleep(.3)
 async def main():
-    await asyncio.gather(*(test(j) for j in [0,1,2,3,4]))
-    import shutil
-    if (work.parent/'partial').is_dir():shutil.rmtree(work.parent/'partial')
+    assert len(src)==270
+    todo=list(enumerate(src))
+    await asyncio.gather(*(runner(todo[i::3]) for i in range(3)))
+    observations={}
+    for i,_ in todo:
+        from_path=work.parent/'partial'/'ar'/f'context-{i}.json'
+        observations[i]=json.loads(from_path.read_text())
+    (work.parent/'timing.json').write_text(json.dumps(observations))
+    print('Timing count',len(observations))
 asyncio.run(main())
