@@ -16,6 +16,8 @@ jobs:
           python-version: '3.12'
       - name: Assemble and check the site
         run: |
+          python -m pip -q install 'imageio-ffmpeg==0.6.0'
+          python -u tools/edge/trim.py
           python -u tools/edge/render.py
           npm install --no-save --ignore-scripts playwright-core@1.57.0
           node tools/edge/check.cjs

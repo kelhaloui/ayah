@@ -11,7 +11,7 @@ const fs=require('node:fs'), path=require('node:path');
    p.on('pageerror',e=>{errors.push(e.message);console.log('pageerror',e.message.slice(0,160))});
    p.on('console',msg=>{if(msg.type()==='error'){console.log('console',msg.text().slice(0,160));if(/security policy/i.test(msg.text()))errors.push('CSP')}});
    await p.route('**/*',async route=>{
-    let r=new URL(route.request().url);
+    let r=new URL(route.request().url());
     if(r.hostname!=='test.invalid')return route.abort();
     let f=r.pathname.replace(/^\/ayah\//,'');
     if(f==='')f='tools/edge-output/site/index.html';
