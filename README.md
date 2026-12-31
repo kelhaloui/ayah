@@ -2,7 +2,7 @@
 
 [Open the 270 flashcards](https://kelhaloui.github.io/ayah/270/) · [My apps](https://kelhaloui.github.io/) · [Release notes](CHANGELOG.md)
 
-**Version 1.7.0** opens in Arabic. Select English or العربية to change the interface. Reveal a picture to see its English and French labels. The [original 70 cards](https://kelhaloui.github.io/ayah/) are still available separately.
+**Version 1.8.0** opens in Arabic. Select English or العربية to change the interface. Reveal a picture to see its English and French labels. The [original 70 cards](https://kelhaloui.github.io/ayah/) are still available separately.
 
 | TV remote | On a card |
 | --- | --- |
@@ -10,6 +10,12 @@
 | 🟢 Green or 2 | Next word |
 | 🟡 Yellow or 3 | Show or hide the picture |
 | 🔵 Blue or 4 | Explore the letters with **Help me read** |
+| 5 or Listen | Hear the visible Arabic word again |
+| 6 or the speaker button | Switch automatic reading on or off |
+
+Both editions play short Arabic MP3s recorded with the Hamed voice from Edge TTS. The first card may need a press of **Listen** or a card change before the browser allows sound. A hidden word stays silent until revealed. In **Help me read**, build the whole word to hear it. The automatic reading preference is shared by both editions in this browser.
+
+Use an internet connection for the recordings. No device voice is needed and the app sends no text to a speech service while you practise. These synthetic recordings are vocabulary examples. Check pronunciation with a teacher, especially for recitation.
 
 Follow the numbered colours on other screens. The arrows and OK work too. To check your TV, choose **Check remote** on [My apps](https://kelhaloui.github.io/).
 

@@ -2,6 +2,10 @@
 
 [Open Arabic Flashcards](https://kelhaloui.github.io/ayah/270/) · [My apps](https://kelhaloui.github.io/)
 
+## 1.8.0 · 31 December 2026
+
+Both the 270-card and 70-card editions now read visible Arabic words aloud with prerecorded Hamed MP3s. Press **5** to replay a word and **6** to turn automatic reading on or off. It stays quiet during hidden-word practice and reads the complete word after the letters join. The same setting applies to both editions. The original remote controls, stars and saved card positions are preserved.
+
 ## 1.7.0 · 29 December 2026
 
 The [270-card edition](https://kelhaloui.github.io/ayah/270/) opens in Arabic. The header switch changes the interface and the guide between Arabic and English. Each picture now reveals both the English and French meanings. Existing reading stars and the original 70-card edition are unchanged.

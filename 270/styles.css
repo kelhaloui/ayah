@@ -108,3 +108,14 @@ html[lang=ar] .tile-start{font-size:.65rem}
   .category-button{font-size:.65rem;padding:6px 2px}
   .tv-header-right .tv-progress,html[lang=ar] .tv-progress{font-size:.68rem}
 }
+
+.word-panel .panel-top,.assembly-panel .panel-top{gap:.35rem;flex-wrap:wrap}
+.listen-tools{display:inline-flex;align-items:center;gap:.35rem}
+.listen-tools button{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;border-radius:2rem;min-height:2.2rem;min-width:2.2rem;padding:.35rem .68rem;font-size:.8rem;line-height:1.35;font-weight:700;color:#115745;background:#e3f4ee;border:1px solid #b4dece}
+.listen-tools .reading{background:#166857;color:#fff}
+.listen-tools svg{width:1.1rem;height:1.1rem;flex:none}
+.listen-tools button[aria-pressed=false]{background:#f3f3f1;color:#62594d;border-color:#deded3}
+.listen-tools [aria-pressed=true] .silent,.listen-tools [aria-pressed=false] .audible{display:none}
+.listen-tools b{font-family:AyahSans,Arial,sans-serif;background:#ffffffdd;color:#145542;border-radius:.4rem;font-size:.7rem;min-width:1.18rem;line-height:1.4rem}
+html[lang=ar] .listen-tools button{font-size:.91rem}
+@media(max-width:580px){.listen-tools button{min-width:37px;min-height:37px;padding:5px 8px}.listen-tools b{display:none}.word-panel .panel-top .name-badge{order:3}}
