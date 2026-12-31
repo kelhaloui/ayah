@@ -19,12 +19,10 @@ def extract(i):
     assert bounds[-1][0]=='كِتَابٌ'
     goal=bounds[-1][1]
     pcm=decode(raw)
-    # Pick the quietest segment in the closure of the next consonant.
-    begin=int((goal+.019)*24000)
-    end=int((goal+.059)*24000)
-    cut=min(range(begin,end,24),key=lambda j:sum(abs(v) for v in pcm[j-90:j+90]))
+    # Taper the final vowel just before the onset of the following /k/.
+    cut=int((goal+.012)*24000)
     cropped=pcm[:cut]
-    for j in range(1,180):cropped[-j]=int(cropped[-j]*j/180)
+    for j in range(1,390):cropped[-j]=int(cropped[-j]*j/390)
     cropped.extend([0]*2400)
     clip=encode(cropped)
     assert 0.2<len(clip)/9000<4 and max(map(abs,decode(clip)))>400

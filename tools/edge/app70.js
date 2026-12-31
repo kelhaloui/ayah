@@ -149,7 +149,7 @@
     shape('tv-word', wordVisible ? word.arabic : '');
     show('tv-picture', pictureVisible); show('tv-picture-cover', !pictureVisible);
     byId('tv-picture').src = word.image;
-    byId('tv-picture').alt = word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase();
+    byId('tv-picture').alt = !wordVisible ? 'Picture clue' : word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase();
     byId('tv-picture-panel').style.backgroundColor = pictureVisible ? word.theme : '#e6efe5';
     show('tv-meaning', pictureVisible && wordVisible); text('tv-meaning', pictureVisible && wordVisible ? word.meaning : '');
     show('tv-hint', wordVisible && pictureVisible && state.hints); text('tv-hint', wordVisible && pictureVisible && state.hints ? word.hint : '');

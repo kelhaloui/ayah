@@ -201,7 +201,7 @@ function categoriesForWords(items, configured) {
     show('tv-word', wordVisible); show('tv-word-cover', !wordVisible);
     shape('tv-word', wordVisible ? word.arabic : '');
     show('tv-picture', pictureVisible); show('tv-picture-cover', !pictureVisible);
-    byId('tv-picture').innerHTML = illustrationHTML(word, t(word.kind === 'name' ? 'شخصية مرسومة' : 'صورة ' + word.arabic, word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase()), ASSET_PREFIX, false);
+    byId('tv-picture').innerHTML = illustrationHTML(word, !wordVisible ? t('صورة للتعرّف على الكلمة', 'Picture clue') : t(word.kind === 'name' ? 'شخصية مرسومة' : 'صورة ' + word.arabic, word.imageAlt || 'Illustration of ' + word.meaning.toLowerCase()), ASSET_PREFIX, false);
     byId('tv-picture-panel').style.backgroundColor = pictureVisible ? word.theme : '#e6efe5';
     var reveal = pictureVisible && wordVisible;
     show('tv-meaning', reveal);
