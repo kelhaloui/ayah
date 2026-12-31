@@ -1,6 +1,6 @@
 # Little Ayah TV — standalone web app
 
-Version 1.7.0; export revision afd2e78826cb357c.
+Version 1.9.0; export revision 9a7f3ee587ae2f7c.
 
 ## Letter audio
 
