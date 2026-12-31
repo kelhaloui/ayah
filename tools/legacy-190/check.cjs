@@ -10,12 +10,13 @@ const fs=require('node:fs');
   p.on('pageerror',e=>{errors.push(e.message);console.log('pageerror',e.message.slice(0,180))});
   p.on('console',msg=>{if(msg.type()==='error'){console.log('console',msg.text().slice(0,180));if(/security policy/i.test(msg.text()))errors.push('CSP')}});
   const real=fs.existsSync('sounds-190');
+  assert(real, 'Published sound files required for the full test');
   await p.route('**/*',async route=>{
    let r=new URL(route.request().url());
    if(r.hostname!=='test.invalid')return route.abort();
    let f=r.pathname.replace(/^\/ayah\//,'');
    if(f==='')f='tools/legacy-190/output/index.html';
-   if(!real && /^sounds-190\//.test(f))f='words-180/001.mp3';
+
    if(!f||!fs.existsSync(f))return route.fulfill({status:404,body:''});
    return route.fulfill({path:f});
   });
@@ -40,6 +41,9 @@ const fs=require('node:fs');
   assert.equal(inventory.length,70);
   assert.equal(inventory.flat().length,247);
   for(const f of inventory.flat(2)){assert.match(f,/^sounds-190\/[0-9]+\.mp3$/);if(real)assert(fs.existsSync(f),'Missing '+f)}
+  const labels=await p.evaluate(()=>window.LITTLE_AYAH_TV_DATA.words.flatMap(w=>w.letters.map((l,i)=>window.AyahSounds.label(w,i))));
+  assert(labels.every(label=>label.length>0));
+  assert.deepEqual(labels.slice(0,3),['شَ','شَمْ','سٌ']);
   console.log('Verified 247 positions, three modes, real phonics assets',real);
   let [[a,n,e],[b,m,d],[c,o,j]]=inventory[0];
   const word='words-180/000.mp3';
@@ -47,6 +51,7 @@ const fs=require('node:fs');
   await key('4');assert.equal(await waitPlay(2),a);assert(await visible('sound'));assert(await visible('name'));
   await key('8');assert.equal(await waitPlay(3),n);await key('7');assert.equal(await waitPlay(4),a);
   await key('5');assert.equal(await waitPlay(5),word);
+  assert.equal(await p.locator('#tv-unit').textContent(),'شَ');
   await key('4');await reset();
   await key('9');assert.deepEqual(await waitEnd(3),[n,e,a]);assert.deepEqual(await log(),[n,e,a]);
   await reset();await key('9');await waitPlay(1);await key('8');assert.deepEqual(await waitEnd(1),[n]);assert.deepEqual(await log(),[n,n]);
