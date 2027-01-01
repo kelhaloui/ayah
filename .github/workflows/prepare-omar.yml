@@ -1,0 +1,148 @@
+name: Prepare Arabic Flashcards 1.9.1 with Omar for both decks
+on:
+  push:
+    branches: ['build/omar-update-20270101']
+    paths: ['.github/workflows/prepare-omar.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Check out the current published revision
+        uses: actions/checkout@v4
+        with:
+          ref: da01dda09e7223511611f00c12c56d99ef116460
+          path: site
+      - name: Load the two verified public voice folders
+        uses: actions/checkout@v4
+        with:
+          repository: kelhaloui/kelhaloui.github.io
+          ref: 4f04fafda8af12ce0c214fe52da07e2e8fd69918
+          path: media
+          sparse-checkout: |
+            omar-transfer
+          persist-credentials: false
+      - name: Verify all 585 sound files
+        working-directory: media/omar-transfer
+        run: sha256sum --quiet -c SHA256SUMS.txt
+      - name: Select Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Apply Omar MP3s and run app checks
+        working-directory: site
+        env:
+          PACK: ${{ github.workspace }}/media/omar-transfer
+        run: |
+          set -euo pipefail
+          python3 -u - <<'PY'
+          """Apply verified Omar recordings to both public Little Ayah editions, from the repository root."""
+          from pathlib import Path
+          import hashlib
+          import json
+          import os
+          import re
+          import subprocess
+
+          PACK = Path(os.environ["PACK"]) / "ayah"
+          NEW = "1.9.1"
+          OLD = "1.9.0"
+          assert Path("VERSION").read_text().strip() == OLD
+          def write(name, text):
+              Path(name).write_text(text, encoding="utf-8")
+          def patch(name, changes):
+              text = Path(name).read_text(encoding="utf-8")
+              for current, new in changes:
+                  if current not in text:
+                      raise ValueError(f"Unexpected release source {name}: {current}")
+                  text = text.replace(current,new)
+              write(name, text)
+
+          # Keep every current ID and filename. Only transform public audio and display resources.
+          expected = [Path(folder) / f"{i:03d}.mp3" for folder,count in (("words-190",270),("sounds-190",304)) for i in range(count)]
+          assert {p.relative_to(PACK) for p in PACK.rglob("*.mp3")} == set(expected)
+          for dest in expected:
+              raw = (PACK/dest).read_bytes()
+              assert dest.is_file() and raw[:2] in (b"\xff\xf3",b"\xff\xf2",b"ID") and len(raw) > 5000, dest
+              dest.write_bytes(raw)
+              assert dest.read_bytes() == raw
+
+          release = (OLD, NEW)
+          phonics = ("phonics-190.js\"", "phonics-190.js?v=" + NEW + "\"")
+          sound = ("'.mp3'", "'.mp3?v=" + NEW + "'")
+          patch("index.html",[release,phonics,sound,("The recordings combine Hamed from Edge TTS with the letter sounds used in I Read Arabic.", "Omar reads the words, letters and marks using Microsoft Edge TTS.")])
+          patch("phonics-190.js",[sound])
+          patch("270/index.html",[release,phonics,('./guide.html"', './guide.html?v=1.9.1"')])
+          patch("270/app.js",[sound])
+          patch("270/guide.html",[release,("Hamed’s","Omar’s"),("بصوت حامد","بصوت عمر"),('./index.html"', './index.html?v=1.9.1"')])
+          patch("270/manifest.webmanifest",[release])
+          patch("270/service-worker.js",[release,phonics,sound])
+          patch("README.md",[release,("voiced by Hamed","voiced by Omar")])
+          patch("CHANGELOG.md",[("## 1.9.0 · 31 December 2026", """## 1.9.1 · 1 January 2027
+
+          - Omar now reads all 270 words and 304 shared letter sounds, names and mark explanations. Both the 70-card and 270-card editions use the same Libyan Arabic voice.
+          - Refreshed the recording URLs and the offline cache. Card positions, stars and automatic speech preferences are unchanged.
+          - Checked recording coverage and URL mappings in software. Physical TV playback still needs a listening check.
+
+          ## 1.9.0 · 31 December 2026""")])
+          write("VERSION",NEW+"\n")
+          subprocess.run(["node","scripts/refresh-270-release.mjs"],check=True)
+          info=json.loads(Path("270/build-info.json").read_text())
+          worker=Path("270/service-worker.js").read_text()
+          assert info["version"] == NEW and info["letter_recordings"] == 304
+          assert info["revision"] in worker and info["revision"] != "9a7f3ee587ae2f7c"
+          assert worker.count(".mp3?v=1.9.1") == 2
+          for name in ("270/index.html","index.html","270/service-worker.js"):
+              assert "phonics-190.js?v=1.9.1" in Path(name).read_text()
+          for name in ("270/app.js","index.html","phonics-190.js"):
+              assert ".mp3?v=1.9.1" in Path(name).read_text()
+          for name in ("270/app.js","phonics-190.js","270/service-worker.js"):
+              subprocess.run(["node","--check",name],check=True)
+          for body in re.findall(r"<script>(.*?)</script>", Path("index.html").read_text(),re.S):
+              subprocess.run(["node","--check","-"],input=body.encode(),check=True)
+          for entry in Path("270/SHA256SUMS.txt").read_text().splitlines():
+              checksum, filename = entry.split("  ",1)
+              assert hashlib.sha256((Path("270")/filename).read_bytes()).hexdigest() == checksum
+          subprocess.run(["node","-e","""
+          const fs = require('node:fs'), vm = require('node:vm'), assert = require('node:assert/strict');
+          const b = {window:{}};
+          vm.runInNewContext(fs.readFileSync('270/data.js','utf8'),b);
+          vm.runInNewContext(fs.readFileSync('phonics-190.js','utf8'),b);
+          const words = JSON.parse(fs.readFileSync('phonics-190.js','utf8').split('var words=')[1].split(';')[0]);
+          const clips = new Set();
+          let places=0;
+          for(const [arabic, rows] of Object.entries(words)){
+            for(const [i,row] of rows.entries()){
+              ++places;
+              for(const key of ['name','sound','mark']){
+                const file=b.window.AyahSounds[key]({arabic},i);
+                assert.ok(file.endsWith('?v=1.9.1') && fs.existsSync(file.split('?')[0]),file);
+                clips.add(file);
+              }
+            }
+          }
+          assert.equal(Object.keys(words).length,270);
+          assert.equal(places,973);
+          assert.equal(clips.size,304);
+          console.log('Verified 270 words, 973 letter positions and 304 shared recordings.');
+          """],check=True)
+          tests = [str(p) for p in sorted(Path("tests").glob("*.test.mjs"))]
+          assert tests
+          subprocess.run(["node","--test",*tests],check=True)
+          print("Verified both Little Ayah editions", NEW, info["revision"])
+          PY
+
+      - name: Stage a clean release branch
+        working-directory: site
+        run: |
+          set -euo pipefail
+          git add -u -- .
+          git diff --cached --check
+          git diff --cached --shortstat
+          git diff --cached --name-only | grep -v '\.mp3$' || true
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" commit -qm "Arabic Flashcards 1.9.1 with Omar for both decks"
+          git push origin HEAD:refs/heads/release/omar-arabic-20270101
+          echo "PREPARED $(git rev-parse HEAD)"
