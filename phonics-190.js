@@ -278,7 +278,7 @@
   }
   function url(word,i,field){
     var row=entry(word,i);
-    return row?'sounds-190/'+('00'+row[field]).slice(-3)+'.mp3':'';
+    return row?'sounds-190/'+('00'+row[field]).slice(-3)+'.mp3?v=1.9.1':'';
   }
   root.AyahSounds={
     sound:function(w,i){return url(w,i,0);},

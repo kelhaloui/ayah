@@ -2,6 +2,12 @@
 
 [Open Arabic Flashcards](https://kelhaloui.github.io/ayah/270/) · [My apps](https://kelhaloui.github.io/)
 
+## 1.9.1 · 1 January 2027
+
+- Omar now reads all 270 words and 304 shared letter sounds, names and mark explanations. Both the 70-card and 270-card editions use the same Libyan Arabic voice.
+- Refreshed the recording URLs and the offline cache. Card positions, stars and automatic speech preferences are unchanged.
+- Checked recording coverage and URL mappings in software. Physical TV playback still needs a listening check.
+
 ## 1.9.0 · 31 December 2026
 
 - Added letter sounds, names and mark explanations across 973 positions on 270 cards, including all 247 positions in the original 70-card edition.
