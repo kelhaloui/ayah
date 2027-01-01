@@ -17,7 +17,7 @@ test('all positions have an Arabic sound, a name and a vowel mark or reading rul
       const paths = ['name','sound','mark'].map(method=>bank[method](word,i));
       assert.equal(new Set(paths).size,3);
       for (const path of paths) {
-        assert.match(path,/^sounds-190\/[0-9]{3}\.mp3$/);
+        assert.match(path,/^sounds-190\/[0-9]{3}\.mp3\?v=1\.9\.1$/);
         if (!clips.has(path)) {
           assert.ok(statSync(new URL('../' + path,import.meta.url)).size > 850,path);
           clips.add(path);
