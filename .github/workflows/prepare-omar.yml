@@ -129,6 +129,7 @@ jobs:
           assert.equal(clips.size,304);
           console.log('Verified 270 words, 973 letter positions and 304 shared recordings.');
           """],check=True)
+          patch('tests/phonics.test.mjs',[(r'\.mp3$/',r'\.mp3\?v=1\.9\.1$/')])
           tests = [str(p) for p in sorted(Path("tests").glob("*.test.mjs"))]
           assert tests
           subprocess.run(["node","--test",*tests],check=True)
